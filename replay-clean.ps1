@@ -37,8 +37,20 @@ try {
   }
   New-Item -ItemType Directory -Path (Join-Path $replay 'FPW') -Force | Out-Null
 
-  # Compile one module at a time into a fresh output directory. This avoids
-  # Lake's large dependency job graph while keeping the replay deterministic.
+  # Compile one module at a time into a fresh output directory. Set an explicit
+  # search path so imports resolve from this replay output and package objects,
+  # rather than from the project's existing target output directory.
+  $packageRoots = @(
+    Get-ChildItem (Join-Path $project '.lake/packages') -Directory |
+      ForEach-Object {
+        $root = Join-Path $_.FullName '.lake/build/lib/lean'
+        if (Test-Path $root) { (Resolve-Path $root).Path }
+      }
+  )
+  if ($packageRoots.Count -eq 0) {
+    throw 'No package Lean object roots were found under .lake/packages.'
+  }
+  $env:LEAN_PATH = ((@($replay) + $packageRoots + @($cache)) -join ';')
   $env:LEAN_NUM_THREADS = '1'
   $env:OMP_NUM_THREADS = '1'
   foreach ($entry in @(
@@ -46,7 +58,7 @@ try {
       @{ source = 'FPW/Probability.lean'; output = 'FPW/Probability.olean' },
       @{ source = 'FPW/Tests.lean'; output = 'FPW/Tests.olean' }
     )) {
-    lake env lean -DautoImplicit=false -DwarningAsError=true `
+    lean -DautoImplicit=false -DwarningAsError=true -j 1 `
       -o (Join-Path $replay $entry.output) $entry.source
     if ($LASTEXITCODE -ne 0) {
       throw "clean replay failed: $($entry.source)"

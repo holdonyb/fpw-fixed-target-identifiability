@@ -15,8 +15,9 @@
   `FPW/Core.lean`、`FPW/Probability.lean` 和 `FPW/Tests.lean`，全部通过。
 - `verify.ps1` 检查 Mathlib 缓存、重放三个入口并扫描 Lean 源码中的 `sorry`/`axiom`，全部通过。
 - `replay-clean.ps1` 另外在全新的 `.lake/replay-clean` 输出目录中以单模块、单线程顺序编译
-  `Core`、`Probability` 和 `Tests`，三步均通过。该脚本不复用项目的目标 `.olean`，只读取
-  Mathlib 和工具链依赖对象，并先校验 `lake-manifest.json` 中锁定的 Mathlib revision。
+  `Core`、`Probability` 和 `Tests`，三步均通过。该脚本把全新的输出目录和所有 package
+  object roots 写入显式 `LEAN_PATH`，不复用项目的目标 `.olean`，并使用 `lean -j 1`。
+  它还先校验 `lake-manifest.json` 中锁定的 Mathlib revision。
 
 ## 验证边界
 
