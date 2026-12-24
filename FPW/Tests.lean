@@ -41,9 +41,25 @@ example (D₁ D₂ : Obstacle) (θ : Direction) (δ : ℝ) (y : FarField)
     θ ∈ nearCollisionSet zeroModel D₁ D₂ (2 * δ) :=
   noise_overlap_implies_nearCollision zeroModel D₁ D₂ θ h₁ h₂
 
+example (D : Obstacle) :
+    ∀ᵐ θ ∂zeroModel.directionMeasure,
+      fixedTargetUniqueOn zeroModel ({D} : Set Obstacle) D θ := by
+  apply fixedTargetUniqueOn_ae_of_countable_library zeroModel ({D} : Set Obstacle)
+    (Set.finite_singleton D).countable
+  · intro D₁ D₂ h₁ h₂ hne
+    simp_all
+  · simp
+
+example (D₁ D₂ : Obstacle) (δ : ℝ) :
+    noiseAmbiguityProbability zeroModel D₁ D₂ δ ≤
+      nearCollisionProbability zeroModel D₁ D₂ (2 * δ) :=
+  noiseAmbiguityProbability_le_nearCollisionProbability zeroModel D₁ D₂ δ
+
 #print axioms fixedPair_of_finite_collision
 #print axioms pairwiseAlmostSure_implies_fixedTargetAlmostSure
 #print axioms fixedTargetUnique_of_not_failure
+#print axioms fixedTargetUniqueOn_ae_of_countable_library
 #print axioms nearCollisionProbability_mono
+#print axioms noiseAmbiguityProbability_le_nearCollisionProbability
 
 end FPW

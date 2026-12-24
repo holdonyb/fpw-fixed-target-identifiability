@@ -9,6 +9,8 @@ identifiability for single-plane-wave inverse acoustic scattering.
 - [Chinese LaTeX source](paper/fixed-target.zh.tex)
 - [Internal review record](paper/review.zh.md)
 - [Formalization status](FORMALIZATION_STATUS.md)
+- [Lean verification script](verify.ps1)
+- [Sequential clean replay](replay-clean.ps1)
 
 The manuscript studies a fixed sound-soft obstacle in two dimensions. The
 competing obstacle may depend on the incident direction. Under the stated
@@ -17,10 +19,22 @@ exceptional incident directions have Hausdorff dimension zero.
 
 ## Verification boundary
 
-This is an analytic research manuscript. It currently has no dedicated Lean 4
-formalization and no external peer review. The earlier exact nonuniqueness
-formalizations in [fpw-two-walls](https://github.com/holdonyb/fpw-two-walls)
-and [fpw-rotating-walls](https://github.com/holdonyb/fpw-rotating-walls) do not
+The repository includes a Lean 4 formalization of the abstract logical and
+measure-theoretic interface. It proves finite collision sets are null under an
+atomless direction measure, lifts pairwise almost-sure separation to a fixed
+target over a countable library, and bounds finite-noise ambiguity by a
+near-collision probability. Run `./verify.ps1` in a Lean 4.31.0 environment to
+replay the build and direct source checks. `replay-clean.ps1` compiles the three
+modules sequentially into a fresh `.lake/replay-clean` directory with one Lean
+thread per process, which is useful when a shared Mathlib cache was previously
+interrupted.
+
+The Lean interface does not formalize the Helmholtz PDE, analytic continuation,
+Hausdorff-dimension argument, or the existence of the scattering hypotheses.
+Those analytic dependencies remain explicit inputs to the interface. There is
+also no external peer review. Earlier exact nonuniqueness formalizations in
+[fpw-two-walls](https://github.com/holdonyb/fpw-two-walls) and
+[fpw-rotating-walls](https://github.com/holdonyb/fpw-rotating-walls) do not
 automatically verify this theorem.
 
 The manuscript does not settle the general single-connected-component

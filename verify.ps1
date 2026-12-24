@@ -2,10 +2,18 @@ $ErrorActionPreference = "Stop"
 $project = Split-Path -Parent $MyInvocation.MyCommand.Path
 Push-Location $project
 try {
-  lake --no-ansi --wfail build FPW
-  if ($LASTEXITCODE -ne 0) { throw "lake build FPW failed" }
-  lake env lean -DautoImplicit=false -DwarningAsError=true FPW/Core.lean
-  if ($LASTEXITCODE -ne 0) { throw "direct Lean replay failed" }
+  $required = Join-Path $project '.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Real.olean'
+  if (-not (Test-Path $required)) {
+    throw "Mathlib cache is incomplete: $required"
+  }
+  lake --no-ansi --wfail build FPW.Tests
+  if ($LASTEXITCODE -ne 0) { throw "lake build FPW.Tests failed" }
+  foreach ($source in @('FPW/Core.lean', 'FPW/Probability.lean', 'FPW/Tests.lean')) {
+    lake env lean -DautoImplicit=false -DwarningAsError=true $source
+    if ($LASTEXITCODE -ne 0) { throw "direct Lean replay failed: $source" }
+  }
+  & (Join-Path $project 'replay-clean.ps1')
+  if (-not $?) { throw "sequential clean replay failed" }
   $hits = rg -n --glob '*.lean' '^\s*(sorry|axiom)\b' .
   if ($LASTEXITCODE -eq 0) { throw "Forbidden token found" }
   if ($LASTEXITCODE -gt 1) { throw "source scan failed" }

@@ -68,6 +68,21 @@ lemma fixedTargetUniqueOn_of_not_libraryFailure
   refine mem_iUnion.2 ⟨⟨D', hD', hne⟩, ?_⟩
   simpa [collisionSet] using hdata.symm
 
+lemma fixedTargetUniqueOn_ae_of_countable_library
+    (M : ExperimentModel) (library : Set Obstacle)
+    (_hcount : library.Countable)
+    (hpair : ∀ ⦃D₁ D₂⦄, D₁ ∈ library → D₂ ∈ library → D₁ ≠ D₂ →
+      fixedPairAlmostSure M D₁ D₂) (D : Obstacle) (hD : D ∈ library) :
+    ∀ᵐ θ ∂M.directionMeasure, fixedTargetUniqueOn M library D θ := by
+  apply ae_iff.mpr
+  apply measure_mono_null
+    (s := {θ | ¬ fixedTargetUniqueOn M library D θ})
+    (t := libraryFailureSet M library D)
+  · intro θ hθ
+    by_contra hnot
+    exact hθ (fixedTargetUniqueOn_of_not_libraryFailure M library D θ hnot)
+  · exact fixedTargetAlmostSure_of_countable_library M library _hcount hpair D hD
+
 lemma fixedTargetUnique_of_not_failure
     (M : ExperimentModel) (D : Obstacle) (θ : Direction)
     (hθ : θ ∉ fixedTargetFailureSet M D) : fixedTargetUnique M D θ := by
@@ -106,5 +121,25 @@ lemma noise_overlap_implies_nearCollision
     _ = dist y (M.farField D₁ θ) + dist y (M.farField D₂ θ) := by rw [dist_comm (M.farField D₁ θ) y]
     _ ≤ δ + δ := add_le_add h₁ h₂
     _ = 2 * δ := by ring
+
+def noiseAmbiguitySet (M : ExperimentModel) (D₁ D₂ : Obstacle) (δ : ℝ) : Set Direction :=
+  {θ | ∃ y : FarField,
+    dist y (M.farField D₁ θ) ≤ δ ∧ dist y (M.farField D₂ θ) ≤ δ}
+
+lemma noiseAmbiguitySet_subset_nearCollision
+    (M : ExperimentModel) (D₁ D₂ : Obstacle) (δ : ℝ) :
+    noiseAmbiguitySet M D₁ D₂ δ ⊆ nearCollisionSet M D₁ D₂ (2 * δ) := by
+  intro θ hθ
+  rcases hθ with ⟨y, h₁, h₂⟩
+  exact noise_overlap_implies_nearCollision M D₁ D₂ θ h₁ h₂
+
+def noiseAmbiguityProbability (M : ExperimentModel) (D₁ D₂ : Obstacle) (δ : ℝ) : ENNReal :=
+  M.directionMeasure (noiseAmbiguitySet M D₁ D₂ δ)
+
+lemma noiseAmbiguityProbability_le_nearCollisionProbability
+    (M : ExperimentModel) (D₁ D₂ : Obstacle) (δ : ℝ) :
+    noiseAmbiguityProbability M D₁ D₂ δ ≤
+      nearCollisionProbability M D₁ D₂ (2 * δ) := by
+  exact measure_mono (noiseAmbiguitySet_subset_nearCollision M D₁ D₂ δ)
 
 end FPW

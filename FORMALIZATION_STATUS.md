@@ -5,7 +5,7 @@
 - 研究稿：`paper/fixed-target.zh.tex`
 - 交付 PDF：`paper/fixed-target.zh.pdf`
 - 内部复核：`paper/review.zh.md`
-- Lean 4：已有 `FPW/Core.lean` 的可审计核心模块
+- Lean 4：`FPW/Core.lean`、`FPW/Probability.lean` 和 `FPW/Tests.lean` 已形成可审计核心模块
 - 外部同行评审：尚无
 - 当前范围：二维、有限多分量实解析 Jordan 障碍类及论文中列明的其他假设
 
@@ -15,7 +15,8 @@
 - 固定目标唯一性、全类单射和候选库单射的量词区分。
 - 有限碰撞集合的零测度引理，以及由全类单射推出固定目标唯一性的逻辑引理。
 - `FPW/Probability.lean` 增加可数候选库、固定目标失败集、近碰撞概率单调性和
-  噪声重叠蕴含近碰撞的核心命题，`FPW/Tests.lean` 给出抽象模型测试。
+  噪声重叠蕴含近碰撞、噪声歧义概率上界和几乎处处固定目标唯一性的核心命题，
+  `FPW/Tests.lean` 给出抽象模型测试。
 
 ## 尚未形式化
 
@@ -23,8 +24,8 @@
 存在性、旋转对角线构造和有限精度渐近仍未在 Lean 中证明。`ExperimentModel` 的
 `farField` 和无原子测度条件是接口字段，不是由 PDE 理论自动产生的结论。
 
-源码没有自定义 `axiom` 或 `sorry`。当前本机 Mathlib 缓存缺少若干依赖对象文件，
-因此恢复后无法完成一次新的 clean replay。此前已完成的直接源码检查和构建记录见
-`VERIFICATION_LOG.md`，后续应在完整 Mathlib 缓存环境中重放。
+源码没有自定义 `axiom` 或 `sorry`。当前工作区已把本仓库的 Lake 依赖链接到同版本
+Lean 4.31.0 的完整 Mathlib 缓存，并完成了 `lake build FPW.Tests`、三个源文件的
+直接 replay 以及源码令牌扫描。机器依赖状态和命令记录见 `VERIFICATION_LOG.md`。
 
 已有 Lean 工程对应较早的多分量精确非唯一性构造。它们与本稿使用不同的定义、假设和证明接口。

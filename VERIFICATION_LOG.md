@@ -8,10 +8,18 @@
 - `FPW/Probability.lean` 增加可数库失败集、近碰撞概率和噪声重叠引理，
   `FPW/Tests.lean` 提供抽象模型例子。
 - 源码不含代码级 `sorry` 或 `axiom`。
-- 本地曾完成核心源码检查。恢复后重新执行时，机器上的 Mathlib 缓存缺少
-  `Mathlib.MeasureTheory.Measure.Real.olean`，所以本次没有把新的 clean replay 标成通过。
+- 2026-12-25 恢复后，将 `.lake/packages/*` 安全切换到工作区中同版本的完整
+  Mathlib 缓存（Lean 4.31.0，Mathlib commit `fabf563a7c95a166b8d7b6efca11c8b4dc9d911f`）。
+- 运行 `lake --no-ansi --wfail build FPW.Tests`，结果为 `Build completed successfully`。
+- 依次运行 `lake env lean -DautoImplicit=false -DwarningAsError=true` 于
+  `FPW/Core.lean`、`FPW/Probability.lean` 和 `FPW/Tests.lean`，全部通过。
+- `verify.ps1` 检查 Mathlib 缓存、重放三个入口并扫描 Lean 源码中的 `sorry`/`axiom`，全部通过。
+- `replay-clean.ps1` 另外在全新的 `.lake/replay-clean` 输出目录中以单模块、单线程顺序编译
+  `Core`、`Probability` 和 `Tests`，三步均通过。该脚本不复用项目的目标 `.olean`，只读取
+  Mathlib 和工具链依赖对象。
 
 ## 验证边界
 
-该模块只证明抽象测度和逻辑层。它没有证明 Helmholtz 散射、碰撞集合有限性、
-整类反例存在性或有限精度概率渐近。
+该模块证明的是抽象测度和逻辑层。它没有证明 Helmholtz 散射、由 PDE 推出的碰撞集合
+有限性、整类反例存在性、Hausdorff 维数零，或有限精度概率的渐近阶。`ExperimentModel`
+中的 `farField` 和无原子测度条件仍是由外部分析提供的接口假设。

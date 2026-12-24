@@ -1,0 +1,52 @@
+$ErrorActionPreference = "Stop"
+$project = Split-Path -Parent $MyInvocation.MyCommand.Path
+$replay = Join-Path $project '.lake/replay-clean'
+$cacheCandidates = @()
+if ($env:FPW_MATHLIB_CACHE) {
+  $cacheCandidates += $env:FPW_MATHLIB_CACHE
+}
+$cacheCandidates += Join-Path $project '.lake/packages/mathlib/.lake/build/lib/lean'
+
+$cache = $null
+foreach ($candidate in $cacheCandidates) {
+  $required = Join-Path $candidate 'Mathlib/MeasureTheory/Measure/Real.olean'
+  if (Test-Path $required) {
+    $cache = (Resolve-Path $candidate).Path
+    break
+  }
+}
+if (-not $cache) {
+  throw 'A complete Mathlib cache was not found. Run lake update/build or set FPW_MATHLIB_CACHE to a lib/lean cache root.'
+}
+
+Push-Location $project
+try {
+  if (Test-Path $replay) {
+    Remove-Item -LiteralPath $replay -Recurse -Force
+  }
+  New-Item -ItemType Directory -Path (Join-Path $replay 'FPW') -Force | Out-Null
+
+  # Compile one module at a time into a fresh output directory. This avoids
+  # Lake's large dependency job graph while keeping the replay deterministic.
+  $env:LEAN_NUM_THREADS = '1'
+  $env:OMP_NUM_THREADS = '1'
+  foreach ($entry in @(
+      @{ source = 'FPW/Core.lean'; output = 'FPW/Core.olean' },
+      @{ source = 'FPW/Probability.lean'; output = 'FPW/Probability.olean' },
+      @{ source = 'FPW/Tests.lean'; output = 'FPW/Tests.olean' }
+    )) {
+    lake env lean -DautoImplicit=false -DwarningAsError=true `
+      -o (Join-Path $replay $entry.output) $entry.source
+    if ($LASTEXITCODE -ne 0) {
+      throw "clean replay failed: $($entry.source)"
+    }
+  }
+
+  $hits = rg -n --glob '*.lean' '^\s*(sorry|axiom)\b' FPW
+  if ($LASTEXITCODE -eq 0) { throw "Forbidden token found`n$hits" }
+  if ($LASTEXITCODE -gt 1) { throw 'source scan failed' }
+  Write-Output "PASS: sequential clean replay and source token scan ($cache)"
+}
+finally {
+  Pop-Location
+}
