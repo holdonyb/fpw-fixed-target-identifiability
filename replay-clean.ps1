@@ -50,7 +50,8 @@ try {
   if ($packageRoots.Count -eq 0) {
     throw 'No package Lean object roots were found under .lake/packages.'
   }
-  $env:LEAN_PATH = ((@($replay) + $packageRoots + @($cache)) -join ';')
+  $packageRoots = @($packageRoots | Where-Object { $_ -ne $cache })
+  $env:LEAN_PATH = ((@($replay) + @($cache) + $packageRoots) -join ';')
   $env:LEAN_NUM_THREADS = '1'
   $env:OMP_NUM_THREADS = '1'
   foreach ($entry in @(
