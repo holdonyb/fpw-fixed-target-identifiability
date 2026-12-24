@@ -7,6 +7,17 @@ if ($env:FPW_MATHLIB_CACHE) {
 }
 $cacheCandidates += Join-Path $project '.lake/packages/mathlib/.lake/build/lib/lean'
 
+$manifest = Get-Content (Join-Path $project 'lake-manifest.json') -Raw | ConvertFrom-Json
+$locked = ($manifest.packages | Where-Object { $_.name -eq 'mathlib' }).rev
+$package = Join-Path $project '.lake/packages/mathlib'
+if (-not $locked -or -not (Test-Path $package)) {
+  throw 'lake-manifest.json does not expose a usable Mathlib package checkout.'
+}
+$actual = (git -C $package rev-parse HEAD).Trim()
+if ($LASTEXITCODE -ne 0 -or $actual -ne $locked) {
+  throw "Mathlib revision mismatch: expected $locked, found $actual"
+}
+
 $cache = $null
 foreach ($candidate in $cacheCandidates) {
   $required = Join-Path $candidate 'Mathlib/MeasureTheory/Measure/Real.olean'
