@@ -54,16 +54,25 @@ try {
   $env:LEAN_PATH = ((@($replay) + @($cache) + $packageRoots) -join ';')
   $env:LEAN_NUM_THREADS = '1'
   $env:OMP_NUM_THREADS = '1'
+  $leanExe = (& elan which lean).Trim()
+  if ($LASTEXITCODE -ne 0 -or -not (Test-Path $leanExe)) {
+    throw "Could not resolve the Lean executable: $leanExe"
+  }
   foreach ($entry in @(
       @{ source = 'FPW/Core.lean'; output = 'FPW/Core.olean' },
       @{ source = 'FPW/Probability.lean'; output = 'FPW/Probability.olean' },
       @{ source = 'FPW/Tests.lean'; output = 'FPW/Tests.olean' }
     )) {
-    lean -DautoImplicit=false -DwarningAsError=true -j 1 `
-      -o (Join-Path $replay $entry.output) $entry.source
+    $output = Join-Path $replay $entry.output
+    & $leanExe -DautoImplicit=false -DwarningAsError=true -j 1 `
+      -o $output $entry.source
     if ($LASTEXITCODE -ne 0) {
       throw "clean replay failed: $($entry.source)"
     }
+    if (-not (Test-Path $output)) {
+      throw "Lean exited successfully but did not create $output"
+    }
+    Write-Output "replayed $($entry.source) -> $output"
   }
 
   $hits = rg -n --glob '*.lean' '^\s*(sorry|axiom)\b' FPW

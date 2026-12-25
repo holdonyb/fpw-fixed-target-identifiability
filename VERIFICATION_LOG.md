@@ -18,6 +18,8 @@
   `Core`、`Probability` 和 `Tests`，三步均通过。该脚本把全新的输出目录和所有 package
   object roots 写入显式 `LEAN_PATH`，不复用项目的目标 `.olean`，并使用 `lean -j 1`。
   它还先校验 `lake-manifest.json` 中锁定的 Mathlib revision。
+- 在脚本改用显式 `elan which lean` 路径并增加逐模块输出文件检查后，连续独立运行 3 次，
+  三次均以退出码 0 完成。
 
 ## 验证边界
 
