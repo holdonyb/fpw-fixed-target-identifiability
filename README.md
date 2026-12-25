@@ -25,7 +25,7 @@ measure-theoretic interface. It proves finite collision sets are null under an
 atomless direction measure, lifts pairwise almost-sure separation to a fixed
 target over a countable library, and bounds finite-noise ambiguity by a
 near-collision probability. Run `./verify.ps1` in a Lean 4.31.0 environment to
-replay the build and direct source checks. `replay-clean.ps1` compiles the three
+replay the build and direct source checks. `replay-clean.ps1` compiles the four
 modules sequentially into a fresh `.lake/replay-clean` directory with one Lean
 thread per process, which is useful when a shared Mathlib cache was previously
 interrupted.
