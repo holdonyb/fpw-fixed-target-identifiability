@@ -1,4 +1,5 @@
 import FPW.Probability
+import FPW.Counterexample
 
 namespace FPW
 open Set MeasureTheory
@@ -61,5 +62,9 @@ example (D₁ D₂ : Obstacle) (δ : ℝ) :
 #print axioms fixedTargetUniqueOn_ae_of_countable_library
 #print axioms nearCollisionProbability_mono
 #print axioms noiseAmbiguityProbability_le_nearCollisionProbability
+#print axioms constant_fixedTargetFailureSet_eq_univ
+#print axioms constant_not_fixedPairAlmostSure
+#print axioms constant_not_fixedTargetAlmostSure
+#print axioms constant_not_allClassInjective
 
 end FPW

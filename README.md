@@ -9,6 +9,7 @@ identifiability for single-plane-wave inverse acoustic scattering.
 - [Chinese LaTeX source](paper/fixed-target.zh.tex)
 - [Internal review record](paper/review.zh.md)
 - [Formalization status](FORMALIZATION_STATUS.md)
+- [Main theorem audit and corrected statement](MAIN_THEOREM_AUDIT.md)
 - [Lean verification script](verify.ps1)
 - [Sequential clean replay](replay-clean.ps1)
 
@@ -31,7 +32,8 @@ interrupted.
 
 The Lean interface does not formalize the Helmholtz PDE, analytic continuation,
 Hausdorff-dimension argument, or the existence of the scattering hypotheses.
-Those analytic dependencies remain explicit inputs to the interface. There is
+`FPW/Counterexample.lean` gives a checked non-physical constant-response model,
+showing that atomlessness alone cannot replace that analytic bridge. There is
 also no external peer review. Earlier exact nonuniqueness formalizations in
 [fpw-two-walls](https://github.com/holdonyb/fpw-two-walls) and
 [fpw-rotating-walls](https://github.com/holdonyb/fpw-rotating-walls) do not

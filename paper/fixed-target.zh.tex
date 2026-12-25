@@ -7,9 +7,9 @@
 \geometry{left=25mm,right=25mm,top=26mm,bottom=24mm,headheight=17pt}
 \definecolor{navy}{HTML}{152E49}
 \definecolor{teal}{HTML}{006B66}
-\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={固定声软障碍的单平面波逆散射：例外入射方向集的 Hausdorff 维数为零}}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={固定目标可辨识性：可数候选库的测度定理与解析主张边界}}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\sffamily\color{navy}单平面波逆障碍散射}
+\fancyhead[L]{\small\sffamily\color{navy}固定目标可辨识性}
 \fancyhead[R]{\small\sffamily\color{teal}固定目标的例外方向}
 \fancyfoot[C]{\small\color{navy}\thepage}
 \setlength{\parindent}{2em}\setlength{\parskip}{2pt}
@@ -38,12 +38,12 @@
 \noindent{\sffamily\small\color{teal}逆问题\quad / \quad 二维声软散射\hfill 研究稿\quad 2026 年 12 月 22 日}
 \par\vspace{6pt}\hrule height .7pt\vspace{16pt}
 \begin{center}
-{\LARGE\bfseries\color{navy}固定声软障碍的单平面波逆散射\par}
+{\LARGE\bfseries\color{navy}固定目标可辨识性：可数候选库的测度定理\par}
 \vspace{7pt}
-{\Large\bfseries\color{navy}例外入射方向集的 Hausdorff 维数为零\par}
+{\Large\bfseries\color{navy}以及不可数解析主张的形式化边界\par}
 \end{center}
 \begin{abstract}
-固定二维正波数与一个声软障碍。候选类允许任意有限个闭包两两分离、具有正则实解析 Jordan 边界的有界分量。本文证明，存在不同候选产生相同全观测角复远场的入射方向集具有零 Hausdorff 维数。证明允许竞争者依赖入射方向。若例外集具有正维数，方向插值与空间三球估计可将部分竞争者的外场延拓组织为共同的复参数解族。变化的零弧随后给出一条复公共零曲线。我们在复径向扇形内用计数估计和曲线上的能量恒等式构造全纯负幂和。出射场与共轭场对其相位的联合限制同幂次衰减矛盾。证明不需要对竞争者的个数、位置、分量数或解析半径预设统一界。
+本文首先给出一个无条件的可数候选库测度定理，并把它在 Lean 4 中完整检查。随后记录声软散射中不可数候选类的 Hausdorff 零维研究主张及其所需的解析桥接。原研究稿的 PDE、解析延拓和投影估计尚未形式化，因此这里不把不可数 Hausdorff 主张当作已证明定理。竞争者可以依赖入射方向，方向分布的几乎处处结论仍要求相应的零测假设。
 \end{abstract}
 \noindent{\small\textbf{关键词}\quad 逆障碍散射，单平面波，解析延拓，例外方向，复解析曲线}
 
@@ -63,18 +63,37 @@
  F_D(\cdot;\theta)=F_{D_*}(\cdot;\theta)\}.
 \end{equation}
 
-\begin{theorem}\label{main}
+\begin{theorem}[可数候选库的无条件测度版]\label{formal-main}
+令 $\Omega$ 为方向空间，$\mu$ 为其无原子测度，$Y$ 为数据空间，
+$f:\mathcal C\times\Omega\to Y$，其中 $\mathcal C$ 是可数候选库。若对任意
+$D_1,D_2\in\mathcal C$ 且 $D_1\ne D_2$，碰撞集
+\[
+\{\theta\in\Omega:f(D_1,\theta)=f(D_2,\theta)\}
+\]
+的 $\mu$ 测度为零，则对每个 $D_*\in\mathcal C$，有
+\[
+\mu\bigl(\{\theta:\exists D\in\mathcal C,\ D\ne D_*,\ f(D,\theta)=f(D_*,\theta)\}\bigr)=0.
+\]
+等价地，$\mu$ 几乎处处由一次数据在 $\mathcal C$ 中唯一确定 $D_*$。
+\end{theorem}
+
+\begin{proof}
+失败集是可数个逐对碰撞集的并。可数并的零测性给出结论。Lean 代码见
+\texttt{FPW/Probability.lean} 的可数并与几乎处处唯一性引理。
+\end{proof}
+
+\begin{prop}[不可数解析主张，尚未形式化]\label{main}
 对每个 $k>0$ 和每个预先固定的 $D_*\in\D$，任意 $s>0$ 都有
 $\HH^s(B_k(D_*))=0$，其中 $\HH^s$ 取 Hausdorff 外测度。特别地，按空集维数为零的约定，
 \[
  \boxed{\hd B_k(D_*)=0.}
 \]
 若方向分布关于弧长绝对连续，则在该分布的完备化下，一次测量几乎必然在 $\D$ 中唯一确定 $D_*$。
-\end{theorem}
+\end{prop}
 
 Schiffer 的谱方法对预先给定的两个不同声软障碍给出碰撞方向的有限性，参见 \cite{survey}。Liu \cite{liu} 的定理 2.1 讨论逐对概率，定理 2.3 另有基础形状、位置、姿态及边界条件假设。式 \eqref{bad} 在选取方向之后允许选择竞争者，涉及不可数并。两个坐标截面均为单点的对角线已说明，为零的乘积测度不能控制所需投影。本文直接估计该投影。
 
-定理 \ref{main} 允许零测集依赖目标。它不提供同时适用于全部目标的一个公共好方向，也不蕴含任一预定方向上的单射性。本文只使用精确的一次入射数据。下文的复方向与复径向变量用于解析论证。
+命题 \ref{main} 是原研究主张，允许零测集依赖目标。它不提供同时适用于全部目标的一个公共好方向，也不蕴含任一预定方向上的单射性。本文只使用精确的一次入射数据。下文的复方向与复径向变量用于记录尚未形式化的解析桥接。
 
 \section{几何与逐对谱论证}
 使用声软外问题的适定性、光滑边界正则性、Rellich 引理及唯一延拓 \cite{ck}。相同远场给出无界共同外域中的相同总场，因为远场连续，且两侧入射相同。
@@ -111,7 +130,7 @@ $t\mapsto\operatorname{sgn}(t)(|t|-\delta)_+$。截断函数的支集紧含于 $
 \]
 在全平面上积分与 Cauchy--Schwarz 不等式给出 $\|u\|_2^2\leq |W_n|\|\nabla u\|_2^2/2$。以稠密性用于上述本征函数，得 $|W_n|\geq2/k^2$，矛盾。故该纤维离散，从而至多可数。
 \end{proof}
-命题 \ref{fiber} 用来区分固定数据与变化数据。随 $\theta$ 改变，目标数据也改变，不能对这些不同纤维直接取可数并。主定理以下只需引理 \ref{pair}。
+命题 \ref{fiber} 用来区分固定数据与变化数据。随 $\theta$ 改变，目标数据也改变，不能对这些不同纤维直接取可数并。原解析主张以下只需引理 \ref{pair} 以及后文列出的共同复参数和投影估计。后者目前没有 Lean 证明。
 
 \section{从正维方向集到变化的零弧}
 \subsection{固定障碍的复入射族}
@@ -399,14 +418,14 @@ $O'=O\setminus\{r:F(r,1)=0\}$。
 沿正轴积分后 $\operatorname{Re}L_\sigma(R)\geq-C_1-C_2\log\log R$，与 \eqref{log} 矛盾。两种符号都不可能有根，故 $Z$ 的投影遗漏一个开扇形，与引理 \ref{projection} 矛盾。
 \end{proof}
 
-\section{主定理的结论与范围}
-\begin{proof}[定理 \ref{main} 的证明]
+\section{原解析主张的结论与范围}
+\begin{proof}[命题 \ref{main} 的条件性证明草图]
 若 $\hd B_k(D_*)>0$，引理 \ref{sweep} 给出开集 $B$，命题 \ref{exclude} 排除它。因此每个正阶 Hausdorff 外测度都为零。弧长外测度为零给出概率结论，毋须预先给竞争者选取可测参数化。
 \end{proof}
 
 整条论证中的固定对象是产生远区数据的 $D_*$。若同时旋转一对产生碰撞的障碍及其入射方向，旋转协变性仍给出碰撞；此时真实目标随方向改变，不能把这些样本放进同一个固定远区解族。另一方面，固定几何的入射角导数即使非零，也没有排除形状导数抵消它的可能性。本文通过共同解析族排除的是正维集合所迫使的零弧运动。
 
-零维不自动蕴含可数性，也不足以处理所有无原子分布。本文没有给出带噪声的稳定性界。解析边界用于跨壁延拓和由一段开弧确定整条分量；复远场、全观测角和二维单位方向的单复参数表示也在证明中实质使用。
+零维不自动蕴含可数性，也不足以处理所有无原子分布。本文没有给出带噪声的稳定性界。解析边界用于跨壁延拓和由一段开弧确定整条分量；复远场、全观测角和二维单位方向的单复参数表示也在证明中实质使用。共同复参数族、无穷分支求和与 Hausdorff 投影步骤仍是研究假设，不能把本节当作 Lean 已闭合的无条件证明。
 
 \begin{thebibliography}{9}\small
 \bibitem{survey}

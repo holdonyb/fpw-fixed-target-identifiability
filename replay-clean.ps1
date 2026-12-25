@@ -20,8 +20,11 @@ if ($LASTEXITCODE -ne 0 -or $actual -ne $locked) {
 
 $cache = $null
 foreach ($candidate in $cacheCandidates) {
-  $required = Join-Path $candidate 'Mathlib/MeasureTheory/Measure/Real.olean'
-  if (Test-Path $required) {
+  $required = @(
+    (Join-Path $candidate 'Mathlib/MeasureTheory/Measure/Real.olean'),
+    (Join-Path $candidate 'Mathlib/MeasureTheory/Measure/Lebesgue/Basic.olean')
+  )
+  if (($required | Where-Object { -not (Test-Path $_) }).Count -eq 0) {
     $cache = (Resolve-Path $candidate).Path
     break
   }
@@ -61,6 +64,7 @@ try {
   foreach ($entry in @(
       @{ source = 'FPW/Core.lean'; output = 'FPW/Core.olean' },
       @{ source = 'FPW/Probability.lean'; output = 'FPW/Probability.olean' },
+      @{ source = 'FPW/Counterexample.lean'; output = 'FPW/Counterexample.olean' },
       @{ source = 'FPW/Tests.lean'; output = 'FPW/Tests.olean' }
     )) {
     $output = Join-Path $replay $entry.output

@@ -2,13 +2,19 @@ $ErrorActionPreference = "Stop"
 $project = Split-Path -Parent $MyInvocation.MyCommand.Path
 Push-Location $project
 try {
-  $required = Join-Path $project '.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Real.olean'
-  if (-not (Test-Path $required)) {
-    throw "Mathlib cache is incomplete: $required"
+  $cacheRoot = Join-Path $project '.lake/packages/mathlib/.lake/build/lib/lean'
+  foreach ($module in @(
+      'Mathlib/MeasureTheory/Measure/Real.olean',
+      'Mathlib/MeasureTheory/Measure/Lebesgue/Basic.olean'
+    )) {
+    $required = Join-Path $cacheRoot $module
+    if (-not (Test-Path $required)) {
+      throw "Mathlib cache is incomplete: $required"
+    }
   }
   lake --no-ansi --wfail build FPW.Tests
   if ($LASTEXITCODE -ne 0) { throw "lake build FPW.Tests failed" }
-  foreach ($source in @('FPW/Core.lean', 'FPW/Probability.lean', 'FPW/Tests.lean')) {
+  foreach ($source in @('FPW/Core.lean', 'FPW/Probability.lean', 'FPW/Counterexample.lean', 'FPW/Tests.lean')) {
     lake env lean -DautoImplicit=false -DwarningAsError=true $source
     if ($LASTEXITCODE -ne 0) { throw "direct Lean replay failed: $source" }
   }
