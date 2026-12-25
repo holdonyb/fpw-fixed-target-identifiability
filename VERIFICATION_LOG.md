@@ -8,6 +8,10 @@
   可数，从而 `dimH = 0`，并证明 `fixedTargetUniqueOn` 的坏集包含于该失败集。
 - 本轮先运行 `lake env lean -j 1 FPW/Hausdorff.lean`，随后构建 `FPW/Hausdorff.olean` 并运行
   `lake env lean -j 1 FPW/Tests.lean`，均退出 0。
+- 同一模块新增 `DirectionMeasureAbsolutelyContinuousToHausdorff`、
+  `directionMeasure_zero_of_dimH_zero_of_hausdorff_ac` 和
+  `fixedTargetUniqueOn_ae_of_finite_collisions_of_hausdorff_ac`，测试使用 `d = 1` 的零测方向
+  模型验证该接口，Lean axioms 输出仍只有内核基础公理。
 - 本轮运行 `./verify.ps1`，输出 `Build completed successfully (2542 jobs)`，五个直接 replay、
   五步 clean replay 和源码令牌扫描均通过，末行是
   `PASS: build, direct replay, and source token scan`。

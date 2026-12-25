@@ -80,6 +80,11 @@ C.Countable
 存在性以及不可数候选类的 Hausdorff 维数零仍然需要外部分析另证，不能从 `ExperimentModel`
 字段自动得到。
 
+进一步，`DirectionMeasureAbsolutelyContinuousToHausdorff M d` 明确表达方向测度对
+`d`-维 Hausdorff 测度绝对连续。若 `0 < d`，则 `dimH = 0` 通过 Mathlib 的
+`measure_zero_of_dimH_lt` 给出方向测度零，`fixedTargetUniqueOn_ae_of_finite_collisions_of_hausdorff_ac`
+遂推出几乎处处受限唯一性。这里的绝对连续性仍是接口假设，尚未从物理方向分布自动推导。
+
 因此当前仓库的结论分层如下：
 
 | 结论 | 状态 |

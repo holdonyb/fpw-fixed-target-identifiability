@@ -4,6 +4,7 @@ import FPW.Counterexample
 
 namespace FPW
 open Set MeasureTheory
+open scoped NNReal
 
 noncomputable def zeroModel : ExperimentModel where
   directionMeasure := 0
@@ -81,6 +82,17 @@ example (D : Obstacle) :
     exact injective_collision_finite D₁ D₂ hne
   · simp
 
+example (D : Obstacle) :
+    ∀ᵐ θ ∂injectiveModel.directionMeasure,
+      fixedTargetUniqueOn injectiveModel (Set.univ : Set Obstacle) D θ := by
+  apply fixedTargetUniqueOn_ae_of_finite_collisions_of_hausdorff_ac injectiveModel Set.univ
+    Set.countable_univ (d := (1 : ℝ≥0))
+  · intro D₁ D₂ _ _ hne
+    exact injective_collision_finite D₁ D₂ hne
+  · simp
+  · norm_num
+  · simp [injectiveModel, DirectionMeasureAbsolutelyContinuousToHausdorff]
+
 #print axioms fixedPair_of_finite_collision
 #print axioms pairwiseAlmostSure_implies_fixedTargetAlmostSure
 #print axioms fixedTargetUnique_of_not_failure
@@ -92,6 +104,8 @@ example (D : Obstacle) :
 #print axioms libraryFailureSet_countable_of_finite_collisions
 #print axioms fixedTargetUniqueOn_bad_subset_libraryFailureSet
 #print axioms fixedTargetUniqueOn_bad_dimH_zero_of_finite_collisions
+#print axioms directionMeasure_zero_of_dimH_zero_of_hausdorff_ac
+#print axioms fixedTargetUniqueOn_ae_of_finite_collisions_of_hausdorff_ac
 #print axioms constant_fixedTargetFailureSet_eq_univ
 #print axioms constant_not_fixedPairAlmostSure
 #print axioms constant_not_fixedTargetAlmostSure

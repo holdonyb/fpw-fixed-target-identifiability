@@ -27,7 +27,10 @@ target over a countable library, and bounds finite-noise ambiguity by a
 near-collision probability. `FPW/Hausdorff.lean` additionally proves that a
 countable library with finite pairwise collision sets has a countable failure
 set and therefore Hausdorff dimension zero, including the restricted
-uniqueness bad set. Run `./verify.ps1` in a Lean 4.31.0 environment to replay
+uniqueness bad set. It also defines an explicit absolute-continuity interface
+from the direction measure to a positive-dimensional Hausdorff measure and
+derives almost-everywhere restricted uniqueness. Run `./verify.ps1` in a Lean
+4.31.0 environment to replay
 the build and direct source checks. `replay-clean.ps1` compiles the five
 modules sequentially into a fresh `.lake/replay-clean` directory with one Lean
 thread per process, which is useful when a shared Mathlib cache was previously

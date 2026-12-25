@@ -3,6 +3,12 @@ import Mathlib.Topology.MetricSpace.HausdorffDimension
 
 namespace FPW
 open Set MeasureTheory
+open scoped MeasureTheory ENNReal NNReal Topology
+
+/-- The direction measure is absolutely continuous with respect to a specified Hausdorff measure. -/
+def DirectionMeasureAbsolutelyContinuousToHausdorff
+    (M : ExperimentModel) (d : ℝ≥0) : Prop :=
+  M.directionMeasure ≪ Measure.hausdorffMeasure d
 
 /-- The fixed-target failure set is countable when every pairwise collision set is finite. -/
 lemma fixedTargetFailureSet_countable_of_finite_collisions
@@ -61,5 +67,27 @@ lemma fixedTargetUniqueOn_bad_dimH_zero_of_finite_collisions
   · exact (dimH_mono (fixedTargetUniqueOn_bad_subset_libraryFailureSet M library D)).trans_eq
       (libraryFailureSet_dimH_zero_of_finite_collisions M library hcount hfinite D hD)
   · exact bot_le
+
+/-- A zero-dimensional set is null for the direction measure under the Hausdorff AC interface. -/
+lemma directionMeasure_zero_of_dimH_zero_of_hausdorff_ac
+    (M : ExperimentModel) {s : Set Direction} {d : ℝ≥0} (hd : 0 < d)
+    (hac : DirectionMeasureAbsolutelyContinuousToHausdorff M d)
+    (hdim : dimH s = 0) : M.directionMeasure s = 0 := by
+  apply measure_zero_of_dimH_lt hac
+  rw [hdim]
+  exact_mod_cast hd
+
+/-- Finite pairwise collisions yield almost-sure restricted uniqueness whenever the direction
+measure is absolutely continuous with respect to any positive-dimensional Hausdorff measure. -/
+lemma fixedTargetUniqueOn_ae_of_finite_collisions_of_hausdorff_ac
+    (M : ExperimentModel) (library : Set Obstacle) (hcount : library.Countable)
+    (hfinite : ∀ ⦃D₁ D₂⦄, D₁ ∈ library → D₂ ∈ library → D₁ ≠ D₂ →
+      (collisionSet M D₁ D₂).Finite)
+    (D : Obstacle) (hD : D ∈ library) {d : ℝ≥0} (hd : 0 < d)
+    (hac : DirectionMeasureAbsolutelyContinuousToHausdorff M d) :
+    ∀ᵐ θ ∂M.directionMeasure, fixedTargetUniqueOn M library D θ := by
+  rw [ae_iff]
+  apply directionMeasure_zero_of_dimH_zero_of_hausdorff_ac M hd hac
+  exact fixedTargetUniqueOn_bad_dimH_zero_of_finite_collisions M library hcount hfinite D hD
 
 end FPW
