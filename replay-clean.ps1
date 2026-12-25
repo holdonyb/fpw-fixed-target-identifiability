@@ -65,6 +65,7 @@ try {
       @{ source = 'FPW/Core.lean'; output = 'FPW/Core.olean' },
       @{ source = 'FPW/Probability.lean'; output = 'FPW/Probability.olean' },
       @{ source = 'FPW/Counterexample.lean'; output = 'FPW/Counterexample.olean' },
+      @{ source = 'FPW/Hausdorff.lean'; output = 'FPW/Hausdorff.olean' },
       @{ source = 'FPW/Tests.lean'; output = 'FPW/Tests.olean' }
     )) {
     $output = Join-Path $replay $entry.output

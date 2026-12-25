@@ -14,7 +14,7 @@ try {
   }
   lake --no-ansi --wfail build FPW.Tests
   if ($LASTEXITCODE -ne 0) { throw "lake build FPW.Tests failed" }
-  foreach ($source in @('FPW/Core.lean', 'FPW/Probability.lean', 'FPW/Counterexample.lean', 'FPW/Tests.lean')) {
+  foreach ($source in @('FPW/Core.lean', 'FPW/Probability.lean', 'FPW/Counterexample.lean', 'FPW/Hausdorff.lean', 'FPW/Tests.lean')) {
     lake env lean -DautoImplicit=false -DwarningAsError=true $source
     if ($LASTEXITCODE -ne 0) { throw "direct Lean replay failed: $source" }
   }

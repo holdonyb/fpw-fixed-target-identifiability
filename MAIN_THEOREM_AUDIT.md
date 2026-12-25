@@ -72,15 +72,20 @@ C.Countable
 ```
 
 这是无条件的 Lean 定理，所有假设都出现在定理类型中。若每个碰撞集合有限，
-`fixedPair_of_finite_collision` 可在无原子测度下提供上面的零测假设。有限碰撞性、
-PDE 解的存在性以及 Hausdorff 维数零仍然需要外部分析另证，不能从 `ExperimentModel` 字段
-自动得到。
+`fixedPair_of_finite_collision` 可在无原子测度下提供上面的零测假设。
+`FPW/Hausdorff.lean` 现在还证明了一个真正闭合的桥接版本：在可数候选库中，若每个库内
+逐对碰撞集合有限，则 `libraryFailureSet` 可数，从而其 Hausdorff 维数为零；
+`{θ | ¬ fixedTargetUniqueOn M library D θ}` 是该失败集的子集，因而同样具有维数零。
+这一定理的所有量词和有限性条件都出现在 Lean 类型中。有限碰撞性的 PDE 来源、PDE 解的
+存在性以及不可数候选类的 Hausdorff 维数零仍然需要外部分析另证，不能从 `ExperimentModel`
+字段自动得到。
 
 因此当前仓库的结论分层如下：
 
 | 结论 | 状态 |
 |---|---|
 | 可数候选库的逐对零测碰撞推出固定目标 AE 唯一性 | Lean 已证明 |
+| 可数候选库逐对有限碰撞推出失败集 Hausdorff 维数零 | Lean 已证明 |
 | 无原子测度本身推出唯一性 | `Counterexample.lean` 严格否定 |
 | 声软 PDE 对全部正则有限多分量类的碰撞集合有限 | 研究稿主张，未形式化 |
 | 原稿的不可数候选类 Hausdorff 零维主定理 | 当前未证明，不能标为无条件完成 |
