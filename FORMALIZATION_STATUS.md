@@ -1,6 +1,6 @@
 # 形式化与复核状态
 
-更新日期：2026-12-25（Asia/Shanghai）
+2026 年 12 月 26 日修订。论文及早期内部复核已统一标明逐对假设。撤回对不可数物理类 Hausdorff 零维已有完整证明的判断。
 
 - 研究稿：`paper/fixed-target.zh.tex`
 - 交付 PDF：`paper/fixed-target.zh.pdf`

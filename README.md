@@ -14,9 +14,10 @@ identifiability for single-plane-wave inverse acoustic scattering.
 - [Sequential clean replay](replay-clean.ps1)
 
 The manuscript studies a fixed sound-soft obstacle in two dimensions. The
-competing obstacle may depend on the incident direction. Under the stated
-finite real-analytic multi-component class, the manuscript claims that the
-exceptional incident directions have Hausdorff dimension zero.
+competing obstacle may depend on the incident direction. The claim of
+Hausdorff dimension zero for the uncountable physical class remains open.
+The earlier internal endorsement of that claim is withdrawn. The countable
+library result below retains its pairwise hypotheses.
 
 ## Verification boundary
 

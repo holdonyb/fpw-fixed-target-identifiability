@@ -52,7 +52,7 @@ Helmholtz 外问题、解析延拓、共同复参数族、Hausdorff 投影估计
 固定一个 `D_*` 后的 Hausdorff 零维断言，因为该断言允许竞争者随方向变化，并没有一个
 固定目标在所有方向上被同一个竞争者碰撞。
 
-## 5. 可无条件机器证明的修订主定理
+## 5. 可数候选库的机器证明及其前提
 
 本仓库把主定理修订为以下明确的接口命题。令 `M : ExperimentModel`，`C : Set Obstacle`，
 `D ∈ C`。假设
@@ -71,7 +71,7 @@ C.Countable
   ∀ D' ∈ C, M.farField D' θ = M.farField D θ → D' = D.
 ```
 
-这是无条件的 Lean 定理，所有假设都出现在定理类型中。若每个碰撞集合有限，
+这是 Lean 已检查的条件推论，逐对假设出现在定理类型中。若每个碰撞集合有限，
 `fixedPair_of_finite_collision` 可在无原子测度下提供上面的零测假设。
 `FPW/Hausdorff.lean` 现在还证明了一个真正闭合的桥接版本：在可数候选库中，若每个库内
 逐对碰撞集合有限，则 `libraryFailureSet` 可数，从而其 Hausdorff 维数为零；

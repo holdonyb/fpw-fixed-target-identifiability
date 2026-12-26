@@ -43,7 +43,7 @@
 {\Large\bfseries\color{navy}以及不可数解析主张的形式化边界\par}
 \end{center}
 \begin{abstract}
-本文首先给出一个无条件的可数候选库测度定理，并把它在 Lean 4 中完整检查。随后记录声软散射中不可数候选类的 Hausdorff 零维研究主张及其所需的解析桥接。原研究稿的 PDE、解析延拓和投影估计尚未形式化，因此这里不把不可数 Hausdorff 主张当作已证明定理。竞争者可以依赖入射方向，方向分布的几乎处处结论仍要求相应的零测假设。
+本文在逐对碰撞集零测的假设下证明可数候选库的测度定理。Lean 4 检查了抽象模型中的可数并步骤。随后记录声软散射中不可数候选类的 Hausdorff 零维研究主张及其所需的解析桥接。原研究稿的 PDE、解析延拓和投影估计尚未形式化，因此这里不把不可数 Hausdorff 主张当作已证明定理。竞争者可以依赖入射方向，方向分布的几乎处处结论仍要求相应的零测假设。
 \end{abstract}
 \noindent{\small\textbf{关键词}\quad 逆障碍散射，单平面波，解析延拓，例外方向，复解析曲线}
 
@@ -63,7 +63,7 @@
  F_D(\cdot;\theta)=F_{D_*}(\cdot;\theta)\}.
 \end{equation}
 
-\begin{theorem}[可数候选库的无条件测度版]\label{formal-main}
+\begin{theorem}[可数候选库的逐对零测推论]\label{formal-main}
 令 $\Omega$ 为方向空间，$\mu$ 为其无原子测度，$Y$ 为数据空间，
 $f:\mathcal C\times\Omega\to Y$，其中 $\mathcal C$ 是可数候选库。若对任意
 $D_1,D_2\in\mathcal C$ 且 $D_1\ne D_2$，碰撞集
@@ -82,7 +82,7 @@ $D_1,D_2\in\mathcal C$ 且 $D_1\ne D_2$，碰撞集
 \texttt{FPW/Probability.lean} 的可数并与几乎处处唯一性引理。
 \end{proof}
 
-\begin{prop}[不可数解析主张，尚未形式化]\label{main}
+\begin{prop}[不可数物理类的研究猜想，尚未证明]\label{main}
 对每个 $k>0$ 和每个预先固定的 $D_*\in\D$，任意 $s>0$ 都有
 $\HH^s(B_k(D_*))=0$，其中 $\HH^s$ 取 Hausdorff 外测度。特别地，按空集维数为零的约定，
 \[
