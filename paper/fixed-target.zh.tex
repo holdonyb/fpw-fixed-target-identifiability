@@ -2,15 +2,15 @@
 % UTF-8. Run XeLaTeX twice, or use Tectonic. Fonts: SimSun / SimHei or Fandol.
 \documentclass[a4paper,11pt]{article}
 \usepackage{fontspec,xeCJK}
-\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei,ItalicFont=SimSun]{SimSun}\setCJKsansfont[BoldFont=SimHei]{Microsoft YaHei}}{\setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolSong-Regular.otf]{FandolSong-Regular.otf}\setCJKsansfont{FandolHei-Regular.otf}}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei,ItalicFont=SimSun]{SimSun}\setCJKsansfont[BoldFont=SimHei]{Microsoft YaHei}\setCJKmonofont{SimSun}}{\setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolSong-Regular.otf]{FandolSong-Regular.otf}\setCJKsansfont{FandolHei-Regular.otf}\setCJKmonofont{FandolFang-Regular.otf}}
 \usepackage{amsmath,amssymb,amsthm,geometry,xcolor,fancyhdr,hyperref}
 \geometry{left=25mm,right=25mm,top=26mm,bottom=24mm,headheight=17pt}
 \definecolor{navy}{HTML}{152E49}
 \definecolor{teal}{HTML}{006B66}
-\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={固定目标可辨识性：可数候选库的测度定理与解析主张边界}}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={单平面波辨识固定声软障碍的例外方向}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{navy}固定目标可辨识性}
-\fancyhead[R]{\small\sffamily\color{teal}固定目标的例外方向}
+\fancyhead[R]{\small\sffamily\color{teal}单平面波与解析边界}
 \fancyfoot[C]{\small\color{navy}\thepage}
 \setlength{\parindent}{2em}\setlength{\parskip}{2pt}
 \linespread{1.13}\raggedbottom
@@ -33,19 +33,25 @@
 \renewcommand{\refname}{参考文献}
 \renewcommand{\abstractname}{摘要}
 \renewcommand{\contentsname}{目录}
+\allowdisplaybreaks[2]
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\widowpenalty=5000\clubpenalty=5000
 \begin{document}
 \thispagestyle{plain}
-\noindent{\sffamily\small\color{teal}逆问题\quad / \quad 二维声软散射\hfill 研究稿\quad 2026 年 12 月 22 日}
+\noindent{\sffamily\small\color{teal}逆问题\quad / \quad 二维声软散射\hfill 研究稿\quad 2026 年 12 月 26 日}
 \par\vspace{6pt}\hrule height .7pt\vspace{16pt}
 \begin{center}
-{\LARGE\bfseries\color{navy}固定目标可辨识性：可数候选库的测度定理\par}
+{\LARGE\bfseries\color{navy}单平面波辨识固定声软障碍的例外方向\par}
 \vspace{7pt}
-{\Large\bfseries\color{navy}以及不可数解析主张的形式化边界\par}
+{\large\sffamily\color{teal}解析 Jordan 多分量类上的对数 Hausdorff 测度估计\par}
 \end{center}
 \begin{abstract}
-本文在逐对碰撞集零测的假设下证明可数候选库的测度定理。Lean 4 检查了抽象模型中的可数并步骤。随后记录声软散射中不可数候选类的 Hausdorff 零维研究主张及其所需的解析桥接。原研究稿的 PDE、解析延拓和投影估计尚未形式化，因此这里不把不可数 Hausdorff 主张当作已证明定理。竞争者可以依赖入射方向，方向分布的几乎处处结论仍要求相应的零测假设。
+固定正波数和一个二维声软目标，允许竞争障碍在看到入射方向后选取。障碍是有限个闭包两两不交的正则实解析 Jordan 域之并，分量数没有统一上界。本文证明，使另一个障碍产生相同全角复远场的方向集是可数个紧集之并，每个紧集对规范 $h(t)=1/\log(1/t)$ 有有限 Hausdorff 测度。因此例外集的 Hausdorff 维数为零，任何具有有限对数能量的入射方向分布都以概率一辨识该目标。越出固定目标的竞争者只贡献至多可数个方向。用闭包的 Hausdorff 距离与对称差面积之和度量障碍，全部碰撞对还可分解为可数个具有有限对数 Hausdorff 测度的紧 Hölder 图像。
+
+证明先按延拓区域和边界图像把样本分为可数类。若一类方向的闭包太大，Laurent 插值与调和三球不等式给出共同的复入射参数族。边界的运动将迫使参数族的实方向零点扫出平面开集。沿通往远区的解析路径，公共根的局部有限平均与四次幂比较排除了这种现象。
 \end{abstract}
-\noindent{\small\textbf{关键词}\quad 逆障碍散射，单平面波，解析延拓，例外方向，复解析曲线}
+\noindent{\small\textbf{关键词}\quad 逆障碍散射，固定目标，单平面波，例外方向，对数能量}
 
 \section{固定目标与例外方向}
 记 $\T=\R/(2\pi\mathbb Z)$，通过 $\theta\mapsto e^{\ii\theta}$ 与单位圆等同。令 $\D$ 为所有非空有界开集 $D$ 组成的类，其中 $D$ 是有限个 Jordan 域之并，各分量闭包两两不交，边界为正则实解析曲线，$E_D=\R^2\setminus\overline D$ 连通。以实际开集区分障碍。固定 $k>0$，令 $d_\theta=(\cos\theta,\sin\theta)$。总场满足
@@ -58,46 +64,103 @@
  s_D(r\omega)=r^{-1/2}e^{\ii kr}\big(F_D(\omega;\theta)+O(r^{-1})\big)
 \]
 定义全角复远场，数据相等指在 $L^2(S^1;\C)$ 中相等。对固定目标 $D_*\in\D$，定义
-\begin{equation}\label{bad}
+\begin{equation}\tag{B}\label{bad}
  B_k(D_*)=\{\theta\in\T:\ \exists D\in\D,\quad D\ne D_*,\quad
  F_D(\cdot;\theta)=F_{D_*}(\cdot;\theta)\}.
 \end{equation}
 
-\begin{theorem}[可数候选库的逐对零测推论]\label{formal-main}
-令 $\Omega$ 为方向空间，$\mu$ 为其无原子测度，$Y$ 为数据空间，
-$f:\mathcal C\times\Omega\to Y$，其中 $\mathcal C$ 是可数候选库。若对任意
-$D_1,D_2\in\mathcal C$ 且 $D_1\ne D_2$，碰撞集
+下文也用 $z=e^{\ii\theta}$ 表示方向，把 $B_k(D_*)$ 写作 $B\subset S^1$。距离取弦距。对 $0<t\le e^{-2}$ 定义 $h(t)=1/\log(1/t)$，取 $h(0)=0$，在更大的 $t$ 上令 $h(t)=1/2$。以直径至多 $\delta$ 的可数覆盖的总 $h$ 代价的下确界定义 $\HH^h_\delta$，以 $\delta\downarrow0$ 的极限定义 $\HH^h$。角距和弦距等价，改变这两种距离不影响下文的结论。
+
+\begin{theorem}[固定目标]\label{main}
+对每个 $k>0$ 和每个 $D_*\in\D$，存在紧集 $K_1,K_2,\ldots\subset S^1$，使
 \[
-\{\theta\in\Omega:f(D_1,\theta)=f(D_2,\theta)\}
+ B_k(D_*)=\bigcup_{\ell=1}^\infty K_\ell,\qquad
+ \HH^h(K_\ell)<\infty\quad(\ell\ge1).
 \]
-的 $\mu$ 测度为零，则对每个 $D_*\in\mathcal C$，有
-\[
-\mu\bigl(\{\theta:\exists D\in\mathcal C,\ D\ne D_*,\ f(D,\theta)=f(D_*,\theta)\}\bigr)=0.
-\]
-等价地，$\mu$ 几乎处处由一次数据在 $\mathcal C$ 中唯一确定 $D_*$。
+故任意 $s>0$ 都有 $\HH^s(B_k(D_*))=0$，从而 $\hd B_k(D_*)=0$，约定空集的维数为零。
+若仅考虑满足 $D\setminus\overline{D_*}\ne\varnothing$ 的竞争者，则相应的例外方向集至多可数。
 \end{theorem}
 
-\begin{proof}
-失败集是可数个逐对碰撞集的并。可数并的零测性给出结论。Lean 代码见
-\texttt{FPW/Probability.lean} 的可数并与几乎处处唯一性引理。
-\end{proof}
-
-\begin{prop}[不可数物理类的研究猜想，尚未证明]\label{main}
-对每个 $k>0$ 和每个预先固定的 $D_*\in\D$，任意 $s>0$ 都有
-$\HH^s(B_k(D_*))=0$，其中 $\HH^s$ 取 Hausdorff 外测度。特别地，按空集维数为零的约定，
+\begin{corollary}\label{prob}
+若方向的 Borel 概率分布 $\mu$ 关于弧长绝对连续，或满足
 \[
- \boxed{\hd B_k(D_*)=0.}
+ \iint_{S^1\times S^1}\log\frac{2}{|z-w|}\,\dd\mu(z)\dd\mu(w)<\infty,
 \]
-若方向分布关于弧长绝对连续，则在该分布的完备化下，一次测量几乎必然在 $\D$ 中唯一确定 $D_*$。
-\end{prop}
+则一次观测以概率一在整个 $\D$ 中唯一确定这个固定目标。若只与面积不小于目标的其他障碍比较，任意无原子方向分布均有此性质。
+\end{corollary}
 
-Schiffer 的谱方法对预先给定的两个不同声软障碍给出碰撞方向的有限性，参见 \cite{survey}。Liu \cite{liu} 的定理 2.1 讨论逐对概率，定理 2.3 另有基础形状、位置、姿态及边界条件假设。式 \eqref{bad} 在选取方向之后允许选择竞争者，涉及不可数并。两个坐标截面均为单点的对角线已说明，为零的乘积测度不能控制所需投影。本文直接估计该投影。
+目标须在选择方向之前固定。结论允许例外集依赖 $D_*$，并未断言预先指定的一个方向能同时辨识所有目标。Schiffer 的逐对谱论证控制两个固定障碍的碰撞方向，参见 \cite{survey}。Liu \cite{liu} 的定理 2.1 讨论逐对概率，定理 2.3 针对另有先验参数限制的类。式 \eqref{bad} 中对竞争者的存在量词位于方向量词之后，涉及不可数并。逐对有限性本身不足以控制该投影。
 
-命题 \ref{main} 是原研究主张，允许零测集依赖目标。它不提供同时适用于全部目标的一个公共好方向，也不蕴含任一预定方向上的单射性。本文只使用精确的一次入射数据。下文的复方向与复径向变量用于记录尚未形式化的解析桥接。
+\step{证明次序}
+第 2 节给出散射论输入。第 3 节从一个过大的方向集构造随入射参数全纯的解族。第 4 节排除这样的族所产生的开集。第 5 节完成紧集分解与概率结论，并单独处理越出目标的竞争者。第 6 节估计全部碰撞对及竞争障碍的大小。附录给出边界延拓的证明、插值估计的端点例子和形式化范围。
 
-\section{几何与逐对谱论证}
-使用声软外问题的适定性、光滑边界正则性、Rellich 引理及唯一延拓 \cite{ck}。相同远场给出无界共同外域中的相同总场，因为远场连续，且两侧入射相同。
+\section{外域解与两个固定障碍的比较}
 
+\subsection{复入射方向的有界线性表示}
+采用外部 Dirichlet 问题的辐射解，局部 $H^1$ 正则性延伸至边界。这些障碍满足 \cite{cgls} 第 2 节的假设，允许多分量，外域连通且边界光滑。外问题唯一性见该文推论 2.9，引理 2.5 给出远场展开。下面也将证明所需数据的存在性。若观测在 $L^2$ 中相同，散射场之差 $w$ 满足
+$\int_{|X|=r}|w|^2\dd s\to0$。在包住两障碍的大圆外应用 Rellich 引理 \cite[引理 2.7]{cgls}，再由唯一延拓，两总场在共同外部的无界分支上相等。此步骤对两个外域交集的边界没有正则要求。内部唯一延拓可由调和提升 $e^{kt}w(X)$ 的实解析性直接得到。
+
+在 $\mathbb C^\times$ 上置
+\[
+d(z)=\left(\frac{z+z^{-1}}2,\frac{z-z^{-1}}{2i}\right),\qquad
+m(z)=|z|+|z|^{-1},\qquad p(X,z)=e^{ikd(z)\cdot X}.
+\]
+点积作双线性延拓，$d(z)\cdot d(z)=1$。取 $\Gamma=\partial D_*$，$\nu$ 指向障碍外，$\eta>0$ 固定，$\Phi(X,y)=iH_0^{(1)}(k|X-y|)/4$。取 \cite{cgls} 式 (2.70)--(2.72) 的组合层势表示
+\[
+\begin{aligned}
+ A&=\tfrac12 I+D_k-i\eta S_k:H^1(\Gamma)\longrightarrow H^1(\Gamma)
+       \quad\text{有界可逆},\\
+ \varphi(\cdot,z)&=A^{-1}(-p|_\Gamma),\\
+ s_*(X,z)&=\int_\Gamma
+       \big(\partial_{\nu_y}\Phi(X,y)-i\eta\Phi(X,y)\big)
+       \varphi(y,z)\,ds_y .
+\end{aligned}
+\]
+\step{多分量时的可逆性}
+这里 $D_k,S_k$ 分别是双层、单层边界算子。为避免对分量数作额外限制，下面直接证明上式的可逆性。论证对类中任一固定障碍都成立。由 \cite[定理 2.17，取 $s=1/2$]{cgls}，$S_k:L^2(\Gamma)\to H^1(\Gamma)$ 有界。双层算子在这里也有同样的有界性。事实上，不同分量之间的核光滑。在同一分量的局部解析参数 $X=\gamma(t)$、$y=\gamma(s)$ 中，
+\[
+ |X-y|^2=(t-s)^2 a(t,s),\qquad
+ (y-X)\cdot\nu_y=(t-s)^2 b(t,s)
+\]
+且 $a,b$ 光滑，$a$ 在对角附近严格为正。第二式用到法向与切向正交。由 \cite[式 10.2.2、10.4.3、10.8.2]{dlmf}，小距离 $r=|X-y|$ 时
+$\Phi(X,y)=A_0(r^2)\log r+B_0(r^2)$，其中 $A_0,B_0$ 在零附近解析。对 $y$ 取法导数，$\partial_{\nu_y}\log r=b/a$，其余可能含对数的部分有因子 $(t-s)^2$。故双层核及其对 $t$ 的一阶导数连续延至对角。这就给出所需的 $L^2\to H^1$ 界。利用紧嵌入 $H^1(\Gamma)\hookrightarrow L^2(\Gamma)$，得 $A-\tfrac12 I$ 在 $H^1(\Gamma)$ 上紧。
+
+\step{两种核在无穷远的估计}
+为明确二维的衰减率，记 $\rho=|r\omega-y|$、$H(t)=H_0^{(1)}(t)$。对实 $t\to+\infty$，由 \cite[式 10.6.3、10.17.5]{dlmf} 取零阶和一阶，得 $H'=iH+O(t^{-3/2})$。再由 Bessel 方程 \cite[式 10.2.1]{dlmf}，$H''=-H-H'/t=iH'+O(t^{-3/2})$。对 $y\in\Gamma$、$\omega\in S^1$ 一致有
+\[
+ \rho=r-\omega\cdot y+O(r^{-1}),\qquad
+ \partial_r\rho=1+O(r^{-2}),\qquad
+ \nabla_X\partial_{\nu_y}\rho=O(r^{-1}).
+\]
+将它们代入 $\Phi=iH(k\rho)/4$ 和 $\partial_{\nu_y}\Phi=ikH'(k\rho)\partial_{\nu_y}\rho/4$，并用 $|\partial_{\nu_y}\rho|\le1$，得两种核 $L$ 都满足
+\[
+ |L|+|\nabla_X L|=O(r^{-1/2}),\qquad
+ (\partial_r-ik)L=O(r^{-3/2}).
+\]
+密度属于 $H^1(\Gamma)\subset L^1(\Gamma)$，故积分后仍有这些估计。这也直接给出一致出射条件，不需要对渐近式的余项求导。
+
+\step{齐次方程}
+若 $A\varphi=0$，以该密度构成上式的层势 $w$。由 \cite[定理 2.14、2.15 及式 (2.41)--(2.43)]{cgls}，它在两侧为局部 $H^1$ 解，外侧出射，外迹为零。由外问题唯一性 \cite[推论 2.9]{cgls}，外侧场与外法导数均为零。用同一指向外域的法向取两侧极限，跳跃关系给出
+\[
+ \gamma^- w=-\varphi,\qquad
+ \partial_\nu^-w=-i\eta\varphi=i\eta\,\gamma^-w .
+\]
+在每个有界分量内分别对 $w,\overline w$ 用 Green 第一公式，取虚部，得 $\eta\int_{\Gamma_j}|\varphi|^2\,ds=0$。故 $\varphi=0$。Fredholm 择一定理给出 $A$ 的有界逆。特别地，任意 $H^1$ 边值都有上式形式的外域解，足以处理平面波和后文的外部点源。
+
+\step{全纯依赖及增长}
+$p|_\Gamma$ 及其一阶切向导数关于 $z$ 在紧环域上一致全纯，例如直接在局部用 Cauchy 公式并对切向变量求导。因此 $p|_\Gamma$ 是 $H^1(\Gamma)$ 值全纯函数，其范数至多为 $C(1+m)e^{Cm}$。有界逆与一维嵌入 $H^1(\Gamma)\hookrightarrow C(\Gamma)$ 给出所需的全纯性和
+\[
+\|\varphi(\cdot,z)\|_{C(\Gamma)}\le C_0e^{Lm(z)}. \tag{1}
+\]
+对每个紧集 $K_0\Subset E_{D_*}$，核在 $K_0\times\Gamma$ 上有界。因此 $U_*=p+s_*$ 在该紧集上满足
+\[
+\sup_{X\in K_0}|U_*(X,z)|\le C_{K_0}e^{L_{K_0}m(z)}. \tag{2}
+\]
+所有 $z$ 都用同一算子和同一组曲线。本论证只对固定目标使用式 (1)--(2) 的一致性。
+
+记 $\mathcal U_*(X,z)=p(X,z)+s_*(X,z)$，下文简记 $U_*$，实际总场是其在 $|z|=1$ 上的取值。每个实际总场都可延拓穿过自己的解析零边界，附录 \ref{extend} 给出局部证明。这仅用于在相应边界上确实满足零 Dirichlet 条件的解。每个分量至少有一点法导数非零。否则在该分量的一段开弧上，零值与零法导数允许向内作零延拓。分部积分给出弱解，由唯一延拓总场在连通外域恒为零，与入射波模长为一、散射场衰减相矛盾。
+
+\subsection{逐对碰撞与固定数据纤维}
 \begin{lemma}\label{pair}
 对固定的 $D_1\ne D_2$，能使两者远场相同的入射方向只有有限个。
 \end{lemma}
@@ -109,7 +172,7 @@ Schiffer 的谱方法对预先给定的两个不同声软障碍给出碰撞方�
 这是有界开集，包含 $D_2\setminus\overline D_1$。碰撞时 $U_1=U_2$ 于 $E$。在 $\partial W\cap\partial D_1$ 上 $U_1=0$，其余边界点属于 $E_{D_1}\cap\partial E\subset\partial D_2$，由 $E$ 内趋近亦得 $U_1=0$。
 
 有 $u=U_1|_W\in H^1(W)\cap C(\overline W)$。对实部和虚部分别作截断
-$t\mapsto\operatorname{sgn}(t)(|t|-\delta)_+$。截断函数的支集紧含于 $W$，可在内部磨光。令 $\delta\downarrow0$，利用 Sobolev 函数在零水平集上弱梯度几乎处处为零，得到 $H^1$ 收敛。因此 $u\in H^1_0(W)$，无需差域边界的迹定理。唯一延拓与入射波的远端行为给出 $u\ne0$。故 $k^2$ 为 $W$ 上的 Dirichlet 本征值。把 $H^1_0(W)$ 零延拓到大圆盘，紧嵌入给出本征空间有限维。
+$t\mapsto\operatorname{sgn}(t)(|t|-\delta)_+$。截断函数的支集紧含于 $W$，可在内部磨光。令 $\delta\downarrow0$，利用 Sobolev 函数在零水平集上弱梯度几乎处处为零，得到 $H^1$ 收敛。因此 $u\in H^1_0(W)$，无需差域边界的迹定理。唯一延拓与入射波的远端行为给出 $u\ne0$。故 $k^2$ 为 $W$ 上的 Dirichlet 本征值。把 $H^1_0(W)$ 零延拓到大圆盘，紧嵌入给出本征空间有限维，因为 $L^2$ 正交归一的本征函数序列在 $H^1_0$ 有界。
 
 不同碰撞方向的限制场线性无关。任何线性关系都可由 $W$ 延拓至 $E_{D_1}$。沿使 $d_j\cdot v$ 两两不同的射线 $x=tv$，有 $\sum_j c_j e^{\ii kt d_j\cdot v}=O(t^{-1/2})$。在 $[T,2T]$ 上对模平方取平均并令 $T\to\infty$，得到 $\sum_j|c_j|^2=0$。
 \end{proof}
@@ -130,302 +193,612 @@ $t\mapsto\operatorname{sgn}(t)(|t|-\delta)_+$。截断函数的支集紧含于 $
 \]
 在全平面上积分与 Cauchy--Schwarz 不等式给出 $\|u\|_2^2\leq |W_n|\|\nabla u\|_2^2/2$。以稠密性用于上述本征函数，得 $|W_n|\geq2/k^2$，矛盾。故该纤维离散，从而至多可数。
 \end{proof}
-命题 \ref{fiber} 用来区分固定数据与变化数据。随 $\theta$ 改变，目标数据也改变，不能对这些不同纤维直接取可数并。原解析主张以下只需引理 \ref{pair} 以及后文列出的共同复参数和投影估计。后者目前没有 Lean 证明。
 
-\section{从正维方向集到变化的零弧}
-\subsection{固定障碍的复入射族}
-用 $z=e^{\ii\theta}$ 表示真实方向，并令
-\[
- d(z)=\left(\frac{z+z^{-1}}2,\frac{z-z^{-1}}{2\ii}\right),\qquad
- p(x,z)=\exp(\ii k d(z)\cdot x),\qquad z\in\Cs=\C\setminus\{0\}.
-\]
-点积取双线性延拓，故 $d(z)\cdot d(z)=1$。固定 $D_*$ 的出射解随边界数据有界线性变化。记相应总场为 $U_*(x,z)$。它在 $E_{D_*}$ 的每个紧集上关于 $z\in\Cs$ 全纯。
+命题 \ref{fiber} 中固定的是数据。入射角改变时目标数据也改变，不能把这些不同纤维当成可数个集合来取并。以下论证只需引理 \ref{pair}。
 
-为明确远区的一致界，取 $\Phi(x,y)=\ii H^{(1)}_0(k|x-y|)/4$。由组合层势表示 \cite{ck}，散射场可写为
-\begin{equation}\label{layer}
- s_*(x,z)=\int_{\partial D_*}(\partial_{\nu_y}\Phi(x,y)-\ii\eta\Phi(x,y))
- \varphi(y,z)\,\dd s_y,\qquad\eta>0 .
-\end{equation}
-求密度的外迹算子 $\frac12 I+K-\ii\eta S$ 与 $z$ 无关。在光滑边界上这是 Fredholm 算子，外部唯一性与各内部分量的阻抗唯一性给出可逆性。把边界值 $-p$ 代入，吸收有限次切向导数带来的多项式增长，得到
-\begin{equation}\label{density}
- \|\varphi(\cdot,z)\|_{C(\partial D_*)}\leq C\exp(Lm(z)),\qquad
- m(z)=|z|+|z|^{-1}.
-\end{equation}
-此处及下文常数允许依赖固定的 $k,D_*$。
+\section{从方向集的大小到零弧的运动}\label{sweep}
 
-\subsection{提取共同区域}
-反设 $\hd B_k(D_*)>0$，固定 $0<s<\hd B_k(D_*)$。对每个坏方向选择一个不同于 $D_*$ 的竞争者 $D_z$。不要求选择可测。用弦距计算圆周子集的维数，与角距等价。
-
-\begin{lemma}\label{tube}
-存在 $\hd E>s$ 的方向子集 $E$、含某一整片远区的连通开集 $\Omega\subset\R^2$，以及有限个互不相交的开矩形 $Q_j\Subset\Omega$，使得以下性质成立。
+\begin{prop}\label{sweep-thm}
+存在可数个方向集 $E_R$ 覆盖 $B$。若其中某一集的闭包具有无穷 $\HH^h$ 测度，则存在含整片远区的连通开集 $\Omega\subset\R^2$ 和函数
+$\U\colon\Omega\times\Cs\to\C$，满足下列三项。
 \begin{enumerate}
-\item 对 $z\in E$，竞争者总场延拓为 $\Omega$ 上的 Helmholtz 解 $u_z$。在共同远区 $u_z=U_*(\cdot,z)$，且对每个 $K\Subset\Omega$ 有 $\sup_{z\in E}\sup_K|u_z|<\infty$。
-\item 各竞争者有同样多的分量。每个分量对应一个 $Q_j$，在固定的局部坐标 $(x,y)$ 中，其边界在该矩形内恰为贯穿横向区间的图像 $y=g_{j,z}(x)$。有固定的实投影 $\ell_j\in\{\pm\operatorname{Re},\pm\operatorname{Im}\}$ 和 $c>0$，使 $\partial_y\ell_j(u_z)>c$ 在整个 $Q_j$ 成立。
+\item 每个 $X_0\in\Omega$ 有一个复邻域 $V\subset\C^2$，使 $\U$ 在 $V\times\Cs$ 上有联合全纯延拓。
+\item 对所有充分远的实点 $X$ 及所有 $z\in\Cs$，有 $\U(X,z)=U_*(X,z)$。
+\item $\mathcal N=\{X\in\Omega:\exists z\in S^1,\ \U(X,z)=0\}$ 包含一个非空平面开集。
 \end{enumerate}
-\end{lemma}
-\begin{proof}
-每条壁上都有法导数非零点，否则零 Cauchy 数据允许把解向内零延拓，得到弱解，再由唯一延拓与远端行为矛盾。零 Dirichlet 数据下的解析边界正则性给出总场跨过该点附近解析壁的局部解析延拓 \cite{morrey,mn}。此处只在真正在该壁满足零条件的竞争者场上应用此定理。
-
-选择一个坐标轴及一个带符号实分量，使沿该轴导数为正。在延拓邻域内取有理端点的较小矩形，使闭矩形上导数仍有正下界，壁贯穿矩形，且原外域在其中恰为图像一侧。不同壁的这些矩形闭包互离。可再稍扩大为有理矩形，保持这些性质，并把扩大矩形纳入延拓域。延拓与原解在交叠的外侧一致，因此可同时粘合，无需沿任意闭路作解析延拓。
-
-取大整数 $N$ 包住两障碍与矩形。由竞争者的外域连通性，从每个矩形的外侧开片到 $\{|x|>N\}$ 选有限条有理圆盘链，各盘闭包含于竞争者外域。令 $\Omega$ 是扩大矩形、通道圆盘及上述远区之并。在远区用 Rellich 引理。记录分量数、几何数据、坐标和实投影、导数的正有理下界以及各闭矩形、各闭圆盘上场的整数上界。每个样本都有这种有限记录。分类可数，Hausdorff 维数对可数并稳定，故某一类的维数大于 $s$。该类给出所需 $E,\Omega$。有界部分的统一界已记录，远区局部统一界来自固定目标。
-\end{proof}
-
-\subsection{正维集合上的插值}
-\begin{lemma}\label{nodes}
-若 $E\subset S^1$ 的 $s$ 维 Hausdorff 内容为正，则每个 $N\geq2$ 都有 $N$ 个互异节点 $z_j\in E$ 满足
-\[
- \min_j\prod_{\ell\ne j}|z_j-z_\ell|\geq e^{-C_E N}.
-\]
-\end{lemma}
-\begin{proof}
-对任意 $m$ 个点 $a_i\in S^1$，将距 $z$ 的距离从小到大记作 $r_j(z)$。存在只依赖内容和 $s$ 的 $c>0$，使某个 $z\in E$ 同时满足
-$r_j(z)\geq c(j/m)^{1/s}$。否则，每个 $z$ 都有一个半径为 $c(j/m)^{1/s}$ 的开球含至少 $j$ 个点。按半径从大到小贪心选取不交球，半径只有有限种，且每球至少占一个给定点，故所选球有限，五倍扩张覆盖 $E$。所选 $j$ 之和至多为 $m$，于是以直径定义的内容至多为 $(10c)^s$，与充分小的 $c$ 矛盾。由此
-\[
- \sup_{z\in E}\prod_{i=1}^m|z-a_i|\geq c^m(m!/m^m)^{1/s}\geq e^{-Cm}.
-\]
-选 $N$ 个节点使 Vandermonde 乘积至少为其正上确界的一半。更换任一节点后乘积至多加倍，消去不含该节点的因子，再用上式即可。此法不要求 $E$ 紧或含有区间。
-\end{proof}
-
-\begin{lemma}\label{interpolate}
-在引理 \ref{tube} 的条件下，存在 $\Omega\times\Cs$ 上的解族 $\U(X,z)$，对 $X$ 满足 Helmholtz 方程，对 $z$ 全纯，且在空间变量中局部有与 $z$ 无关的复邻域，在该邻域与 $\Cs$ 的乘积上联合全纯。对 $z\in E$ 有 $\U(\cdot,z)=u_z$。在共同远区对所有 $z\in\Cs$ 有 $\U=U_*$。
-\end{lemma}
-\begin{proof}
-$\hd E>s$ 保证所需内容为正，否则任意小的总直径 $s$ 次幂之和自动给出任意细的覆盖。取引理 \ref{nodes} 的 $N=2n+1$ 个节点，各阶节点可不同。设
-\[
- L_{j,n}(z)=\left(\frac{z_j}{z}\right)^n
- \prod_{\ell\ne j}\frac{z-z_\ell}{z_j-z_\ell},\qquad
- P_n(X,z)=\sum_{j=1}^N L_{j,n}(z)u_{z_j}(X).
-\]
-插值算子重现幂次在 $[-n,n]$ 内的 Laurent 多项式。对任意紧环域 $K\Subset\Cs$ 和任意 $K_x\Subset\Omega$，
-\begin{equation}\label{cost}
- \sup_K\sum_j|L_{j,n}|\leq e^{C_K n},\qquad
- \sup_{K_x\times K}|P_n|\leq C_{K_x}e^{C_K n}.
-\end{equation}
-第一式来自分母下界和分子的指数上界，第二式用样本的统一界。
-
-在远区取一闭球 $K_0$，内点非空。对任意 $A>0$，
-\begin{equation}\label{fast}
- \sup_{K_0\times K}|P_n-U_*|\leq C_A e^{-An}.
-\end{equation}
-事实上，先用包含 $K\cup S^1$ 的闭环域 $a\leq |z|\leq b$。分别在 $|z|=a e^{-B}$ 与 $|z|=b e^B$ 上用 Cauchy 估计，$U_*$ 截至 $\pm n$ 的 Laurent 尾在原环域上至多 $C_B e^{-Bn}$，对 $X\in K_0$ 一致。扣除插值算子重现的截断多项式，令 $B>A+C_K+1$ 即得 \eqref{fast}。外圈与内圈的界只需对每个固定 $B$ 有限。
-
-令 $w_n=P_{n+1}-P_n$。为说明传播常数与 $z,n$ 无关，将每个 Helmholtz 解 $w$ 提升为三维调和函数 $e^{kt}w(X)$。在同心三球上，调和函数的球内平方积分是半径的非负系数幂级数，来自齐次调和展开的正交性。因此它关于对数半径对数凸。沿 $\Omega\times\R$ 内有限球链，以三球不等式从小球到中球传播小量，并用稍大球上的统一界；末端用调和内估计回到 $t=0$。以有限条这样的链覆盖任意固定 $K_1\Subset\Omega$，得到某个 $K_2\Subset\Omega$（含 $K_0,K_1$）与 $0<\beta<1$，使
-\[
- \sup_{K_1}|w|\leq C(\sup_{K_0}|w|)^\beta(\sup_{K_2}|w|)^{1-\beta}.
-\]
-各球可取在紧的路径领圈内，使下一个小球含于上一个中球；提升中的指数因子在此有统一界。对 $w_n$ 应用该式，结合 \eqref{cost}、\eqref{fast}，右端至多为 $C_A e^{(-\beta A+(1-\beta)C_K)n}$，故取足够大的 $A$ 后可求和。
-
-于是 $P_n$ 在每个乘积紧集上一致收敛至 $\U$。局部一致极限保持调和提升与参数全纯性。在空间球内，提升函数的 Poisson 表示可在球心附近复化空间变量，核的复邻域只依赖球半径，边界值对参数在每个紧集上一致有界。由积分得到所述联合全纯性。由 \eqref{fast} 和唯一延拓，$\U$ 在整个共同远区等于 $U_*$。再对每个 $z\in E$ 使用空间唯一延拓得 $\U=u_z$，无需节点嵌套。
-\end{proof}
-
-\subsection{局部零弧的运动}
-\begin{lemma}\label{sweep}
-假如 $\hd B_k(D_*)>0$，则存在上述 $\Omega,\U$ 和非空开集 $B\subset\Omega$，使每个 $X\in B$ 对应某个 $z\in S^1$ 满足 $\U(X,z)=0$。
-\end{lemma}
-\begin{proof}
-取 $E$ 中一个非孤立点 $e^{\ii\theta_0}$，这样的点存在，因为孤立点至多可数。在每个 $Q_j$ 选择该样本的一处壁点。对
-$\ell_j(\U((x,y),e^{\ii\theta}))=0$
-用实解析隐函数定理，得到定义在 $J_j\times I$ 上的图像 $y=g_j(x,\theta)$，其中有限个角邻域已取公共区间 $I\ni\theta_0$。对 $e^{\ii\theta}\in E$ 的邻近样本，该图像必与实际候选壁相同，因为实际壁贯穿整个横向区间，而该实分量沿整条矩形竖线严格单调。
-
-对每个固定 $x\in J_j$，另一实分量在该图像上是 $\theta$ 的实解析函数，沿趋于 $\theta_0$ 的不同样本为零。故整段区间上
-$\U((x,g_j(x,\theta)),e^{\ii\theta})=0$。
-若全部 $g_j$ 与方向无关，则局部样本的全部候选均相同。这里用到两条正则解析 Jordan 曲线共享开弧便整体相同：在共享弧的极限点，两条切线相同，写成同一轴上的局部解析图像，再用恒等定理。开弧重合的点集因而既开又闭。各分量由其曲线的有界内部确定。固定的不同候选不可能在无限多个方向与真目标相同，见引理 \ref{pair}。故某个 $\partial_\theta g_j$ 在某点非零。映射 $(x,\theta)\mapsto(x,g_j(x,\theta))$ 在该点局部可逆，像包含一非空开集 $B$。
-\end{proof}
-
-\section{复曲线的投影与全纯求和}
-下面两个引理分别处理公共根逃向参数域两端、以及无穷多分支不能逐一全局标号的问题。用到复解析集的局部有限分解、Weierstrass 预备定理和一维解析集的局部参数化，参见 \cite{dem}。这里给出求和与投影所需的细节。
-
-\begin{lemma}[投影]\label{projection}
-设 $O\subset\C$ 为域，$F,H$ 在 $O\times\Cs$ 上全纯，且 $F(\cdot,1)\not\equiv0$。若公共零集的第一坐标投影不可数，令
-$O'=O\setminus\{r:F(r,1)=0\}$。
-则在 $O'\times\Cs$ 中，公共零集的一维部分 $Z$ 是非空闭解析曲线，取约化结构。它的投影在 $O'$ 中稠密。
-\end{lemma}
-\begin{proof}
-删去的是相对闭离散集，$O'$ 仍连通。任一纤维上 $F(r,\cdot)$ 不恒零，故纤维离散，没有竖直曲线。局部不可约分解表明公共零集只含曲线与孤立点，一维部分相对闭且解析。第二可数性保证孤立点至多可数，故 $Z$ 非空。
-
-取 $q(z)=z/(z-1)^2$，定义
-\[
- v(r)=\sup_{(r,z)\in Z}\log|q(z)|,\qquad \sup\varnothing=-\infty .
-\]
-在每个紧的基底邻域上，由 $F(r,1)\ne0$，全部根一致避开 $1$。又 $q$ 在零端与无穷端均趋于零。因此 $v$ 局部有上界；对任意有限下界，达到此下界的根被限制在同一紧环域内。由 $Z$ 相对闭，有限上确界总能取到，且 $v$ 上半连续，空纤维处亦然。
-
-若 $v(r_0)$ 有限，取达到上确界的 $z_0$。在其附近取约化曲线的局部 Weierstrass 多项式，沿 $z$ 变量的次数记为 $m$。缩小邻域，使其 $m$ 个根 $z_j(r)$ 都留在不含 $0,1$ 的小圆盘内，且在 $r_0$ 全等于 $z_0$。根按重数计，
-\[
- b(r)=\frac1m\log\left|\prod_{j=1}^{m}q(z_j(r))\right|
-\]
-为调和函数。设首一多项式为 $W(r,z)$，则乘积为 $(-1)^m W(r,0)/W(r,1)^2$，全纯且无零。于是 $b\leq v$ 且 $b(r_0)=v(r_0)$，给出 $v$ 的局部下平均不等式。若 $v(r_0)=-\infty$，不等式自动成立。故 $v$ 次调和且不恒为 $-\infty$。它不能在非空开集恒为 $-\infty$，这就证明稠密性。
-\end{proof}
-
-这里不能声称满投影。例如 $\{rz=1\}$ 在 $r=0$ 处丢失根。使用同时在两端消失的 $q$，可在不要求投影为固有映射的条件下得到所需结论。
-
-\begin{lemma}[穿孔圆盘内的求和]\label{trace}
-令 $S\subset\C$ 为域，$Z'$ 是 $S\times\{0<|w|<1\}$ 中相对闭的约化纯一维解析集，无竖直分支，且 $|w|\leq1/2$ 于 $Z'$。按局部投影重数计根，设
-\begin{equation}\label{Ncond}
- N_r(t)=\#\{(r,w)\in Z':|w|\geq t\}\leq C_K t^{-2}
- \quad(r\in K\Subset S,\ 0<t<1).
-\end{equation}
-则 $P(r)=\sum_{(r,w)\in Z'}w^6$ 在 $S$ 上全纯，且 $|P(r)|\leq C C_K$ 于 $K$，其中 $C$ 为绝对常数。
-\end{lemma}
-
-\begin{proof}
-\step{纤维重数与收敛}
-在曲线的正规化 $Y$ 上记坐标函数为 $\pi=r,w$，设 $h=w^2$。可将正规化理解为分开局部分支，再把每个分支写为 $r=r_0+t^m,\ w=w(t)$。确实，局部约化 Weierstrass 多项式的判别式不恒为零，缩小基底圆盘后，在穿孔圆盘上只有有限覆盖。每个单值化循环用 $t^m=r-r_0$ 解开，$w(t)$ 有界，故可补上中心。这样的分支图同正则部分粘合，得到无边界 Riemann 曲面，至原曲线的映射在紧集上固有。重数即各分支的 $m$ 之和。
-
-按 $2^{-j-1}<|w|\leq2^{-j}$ 分层，由 \eqref{Ncond} 得
-\begin{equation}\label{finite}
- \sum |h|^2=\sum |w|^4\leq C C_K,\qquad
- \sum_{|w|\leq a}|w|^6\leq C C_K a^4\quad(0<a\leq1/2).
-\end{equation}
-记 $\dd A_f=(\ii/2)\dd f\wedge\dd\overline f$。按覆盖换元，分歧值为零面积集，有
-\[
- \int_{\pi^{-1}K}|h|^2\,\dd A_\pi
- =\int_K\sum |h|^2\,\dd A_r<\infty.
-\]
-仅凭 \eqref{finite} 还不能将随 $r$ 穿过截断圆的分支当成有限个全纯项。
-
-\step{控制沿曲线的导数}
-取 $\eta\in C^\infty_c(S)$ 非负，且在 $K$ 附近等于 $1$。令 $\rho_\delta$ 是光滑凸函数，在 $u\leq\delta$ 时为零，满足 $0\leq\rho_\delta'\leq1$，在 $u\geq2\delta$ 时导数为 $1$。因此 $0\leq\rho_\delta(u)\leq u$ 对 $u\geq0$ 成立。记 $D_c=(\ii/2)\partial\bdel$。在 $Y$ 上
-\[
- D_c\rho_\delta(|h|^2)
- =\big(\rho_\delta'(|h|^2)+|h|^2\rho_\delta''(|h|^2)\big)\dd A_h
- \ \geq\ \mathbf 1_{\{|h|^2\geq2\delta\}}\dd A_h.
-\]
-与 $\eta\circ\pi$ 相乘后，支集避开 $w=0$，并由 $|w|\leq1/2$ 避开外边界。基底支集紧，故分部积分只涉及 $Y$ 的紧子集。于是
-\begin{align*}
- \int_{\pi^{-1}K\cap\{|h|^2\geq2\delta\}}\dd A_h
- &\leq\int_Y(\eta\circ\pi)D_c\rho_\delta(|h|^2)\\
- &=\int_Y\rho_\delta(|h|^2)D_c(\eta\circ\pi)
- \leq C_\eta \int_{\pi^{-1}(\operatorname{supp}\eta)} |h|^2\,\dd A_\pi .
-\end{align*}
-最后一步用了 $D_c(\eta\circ\pi)=(\Delta\eta\circ\pi)\dd A_\pi/4$。右端独立于 $\delta$。令 $\delta\downarrow0$，因 $h$ 不取零值得
-\begin{equation}\label{energy}
- \int_{\pi^{-1}K}\dd A_h<\infty .
-\end{equation}
-
-\step{截断的分布导数}
-取光滑函数 $\chi$ 在 $[0,1]$ 为零，在 $[2,\infty)$ 为一，值在 $[0,1]$ 内。定义
-\[
- P_\epsilon(r)=\sum_{\pi=r} h^3\chi(|h|/\epsilon).
-\]
-固定 $\epsilon>0$ 时，每个紧基底上仅涉及曲线的紧子集。局部分支参数化及连续根的无序多重集表明 $P_\epsilon$ 连续，在分歧点也按覆盖重数连续。由 \eqref{finite}，$P_\epsilon\to P$ 局部一致。
-
-令 $\psi$ 为支集在 $K$ 内的光滑测试函数。先换元至 $Y$，利用 $\dd\pi$ 与 $h^3$ 全纯、被积形式有紧支集，得到
-\[
- \int_S P_\epsilon\,\bdel\psi\wedge\dd r
- =-\int_Y h^3(\psi\circ\pi)\,\bdel\chi(|h|/\epsilon)\wedge\dd\pi.
-\]
-在 $A_\epsilon=\pi^{-1}K\cap\{\epsilon\leq|h|\leq2\epsilon\}$ 上，截断导数至多为 $C|\dd h|/\epsilon$。故右端绝对值至多
-\begin{align*}
- C_\psi\epsilon^2
- \left(\int_{A_\epsilon}\dd A_h\right)^{1/2}
- \left(\int_{A_\epsilon}\dd A_\pi\right)^{1/2}
- &\leq C_\psi\epsilon
- \left(\int_{\pi^{-1}K}\dd A_h\right)^{1/2}
- \left(\int_{\pi^{-1}K}|h|^2\dd A_\pi\right)^{1/2}.
-\end{align*}
-由 \eqref{energy} 及 \eqref{finite} 此界趋于零。于是连续函数 $P$ 满足分布方程 $\bdel P=0$，故全纯。绝对值界由 \eqref{finite} 直接得到。
-\end{proof}
-
-\section{复远区排除公共零曲线}
-\begin{prop}\label{exclude}
-设 $\U$ 为引理 \ref{interpolate} 所得的族。在 $\Omega$ 内，不存在非空开集 $B$ 使每个 $X\in B$ 都对应某个 $z\in S^1$ 满足 $\U(X,z)=0$。
 \end{prop}
+
+\subsection{以可数份记录固定延拓区域}
+对每个碰撞样本 $(z,D)$，在 $D$ 的每个分量选一处法导数非零点。切向导数为零，故可交换两坐标的次序，记为 $(x,y)$，并取 $\ell\in\{\pm{\rm Re},\pm{\rm Im}\}$，使得 $\partial_y\ell(U_D)>0$。由于法向的 $y$ 分量非零，壁在此可写成图像。在上述延拓邻域内，取端点有理的开矩形
+\[
+Q_j=I_j\times(a_j,b_j),\qquad \overline Q_j\subset\widetilde Q_j,
+\]
+扩大矩形 $\widetilde Q_j$ 的端点也有理，各扩大矩形闭包互离且都紧含于相应延拓邻域。可使扩大矩形内只有该壁的一个图像，原外域恰为一侧。缩小横向区间，令整条图像在 $\overline I_j$ 上严格介于 $a_j$ 和 $b_j$。由连续性和紧性可选同一个有理数 $c>0$ 使延拓场 $u_z$ 满足
+\[
+\begin{aligned}
+ \partial_y\ell_j(u_z)&\ge c \quad\text{于 }\overline Q_j,\\
+ \ell_j(u_z(x,a_j))&\le-c,\qquad
+ \ell_j(u_z(x,b_j))\ge c\quad(x\in\overline I_j).
+\end{aligned} \tag{3}
+\]
+这些闭不等式会用于没有实际竞争者的极限方向。
+
+取正整数 $N$ 严格大于两个障碍的闭包及所有扩大矩形闭包上 $|X|$ 的最大值。沿连通外域 $E_D$ 内的道路，把每个扩大矩形的外侧开片连到 $F_N=\{|X|>N\}$。道路像紧，故可用有限条有理圆盘链，所有盘的闭包都在 $E_D$ 内。相邻盘相交，首尾分别交所选开片和 $F_N$。设 $\Omega$ 为这些盘、扩大矩形与 $F_N$ 的并。该并开且连通。矩形内的延拓与原解在整个外侧吻合，矩形之间互离，所以能在 $\Omega$ 上直接粘合。由 Rellich，$u_z=U_*(\cdot,z)$ 于 $F_N$。
+
+记录 $R$ 包括分量数及编号、矩形、坐标次序、投影、$c$、$N$、圆盘链和所有闭盘及闭扩大矩形上 $|u_z|$ 的一个整数上界。取 $E_R$ 为至少有一个不同于目标的竞争者符合这份记录的方向集。全部记录可数，覆盖 $B$。固定记录时每个方向选一个见证即可，同方向不同见证的延拓场因在 $F_N$ 相等而在 $\Omega$ 相等。由整数上界和式 (2)，对每个 $K_x\Subset\Omega$ 都有
+\[
+\sup_{z\in E_R}\sup_{K_x}|u_z|<\infty. \tag{4}
+\]
+此处 $F_N$ 与 $\partial D_*$ 间的正距离保证有界的远区部分也有统一界。样本间无需可测地选取见证，也没有全类共用的解析半径假设。
+
+\subsection{对数规范下的插值节点}
+
+固定一份记录，简记 $E=E_R,\ K=\overline E$。设 $\mathcal H^h(K)=\infty$。以下证明对每个 $M\ge2$ 可在 $E$ 中选互异 $z_1,\dots,z_M$，并且
+\[
+\max_j\log^+\frac1{\prod_{\ell\ne j}|z_j-z_\ell|}
+=o(M\log M) \qquad(M\to\infty). \tag{5}
+\]
+
+给定任意 $\delta>0$，选 $0<t_0\le10^{-2}$，使 $10t_0\le e^{-2}$ 且 $\mathcal H^h_{10t_0}(K)>2/\delta$。对任意 $m$ 个点 $a_i\in S^1$，把从 $z$ 到这些点的距离由小到大排列为 $r_j(z)$。设
+\[
+\tau_j=\min(t_0,e^{-\delta m/j}),\qquad 1\le j\le m.
+\]
+有
+\[
+h(10\tau_j)\le 2h(\tau_j)\le\frac{2j}{\delta m}.
+\]
+若每个 $z\in K$ 都有某个 $r_j(z)<\tau_j$，给它配开球 $B(z,\tau_j)$，其内至少有 $j$ 个给定点，按指标计数。依半径从大到小贪心选两两不交的球。半径只有有限种，每个选中球消耗至少一个指标，故最多选 $m$ 个球即可达到极大性。每个未选球交某个半径不小于它的已选球，五倍扩大所选球即覆盖 $K$。所选 $j$ 之和至多 $m$，覆盖的总 $h$ 代价至多 $2/\delta$，和 $t_0$ 的选法矛盾。因此有一点同时满足所有 $r_j\ge\tau_j$。连续性给出
+\[
+\sup_{z\in E}\prod_{i=1}^m|z-a_i|
+=\max_{z\in K}\prod_{i=1}^m|z-a_i|
+\ge \exp\{-m\log(1/t_0)-\delta m H_m\},\quad
+H_m=\sum_{j=1}^m\frac1j. \tag{6}
+\]
+
+对每个 $M$ 直接在 $E^M$ 上选 Vandermonde 乘积至少为其上确界一半的点组。$E$ 无限，上确界为正，故节点互异。替换任一节点至多把乘积加倍，消去其余因子并用 $m=M-1$ 的式 (6)，得到每个分母的倒数对数上界
+\[
+\log 2 + m\log(1/t_0)+\delta m H_m .
+\]
+点组的选法与 $\delta$ 无关，$t_0$ 可依 $\delta,K$ 而定。先除以 $M\log M$ 并取上极限，再令 $\delta\downarrow0$，即得式 (5)。这个次序避免了随阶数选择尺度的统一性问题。只对连续乘积取稠密上确界，插值始终使用真实样本。
+
+\subsection{由远区插值构造共同全纯解族}
+
+对 $M=2n+1$ 取式 (5) 的节点，各阶可独立选取。设
+\[
+L_{j,n}(z)=\left(\frac{z_j}{z}\right)^n
+\prod_{\ell\ne j}\frac{z-z_\ell}{z_j-z_\ell},\qquad
+P_n(X,z)=\sum_{j=1}^{2n+1}L_{j,n}(z)u_{z_j}(X).
+\]
+乘以 $z^n$ 后是普通 Lagrange 插值，因而重现所有幂次在 $[-n,n]$ 内的 Laurent 多项式。对任意固定闭环域 $A=\{a\le|z|\le b\}$，可设 $0<a\le1\le b$。由式 (4)--(5)，对任意 $K_x\Subset\Omega$，
+\[
+\Lambda_n(A):=\sup_A\sum_j|L_{j,n}|
+\le (2n+1)a^{-n}(b+1)^{2n}e^{o(n\log n)}
+=e^{o_A(n\log n)},
+\]
+\[
+\sup_{K_x\times A}|P_n|\le C_{K_x}e^{o_A(n\log n)}. \tag{7}
+\]
+
+\step{远区精度}
+取内部非空闭圆盘 $K_0\Subset F_N$。对 $U_*(X,z)$ 的 Laurent 系数分别在 $|z|=n$ 和 $|z|=1/n$ 用 Cauchy 公式及式 (2)。对 $n>\max(2b,2/a)$，截至 $\pm n$ 后的尾项在 $K_0\times A$ 上至多为
+\[
+C e^{L(n+1/n)}
+\left[\frac{(b/n)^{n+1}}{1-b/n}
++\frac{(1/(an))^{n+1}}{1-1/(an)}\right]
+\le e^{-n\log n+O_A(n)} .
+\]
+式中常数允许依赖 $K_0$。节点位于 $A$ 且对应的场在 $K_0$ 上等于 $U_*$。减去被重现的截断式，右侧乘以 $1+\Lambda_n(A)$，便得
+\[
+\sup_{K_0\times A}|P_n-U_*|\le e^{-n\log n+o_A(n\log n)}. \tag{8}
+\]
+
+\step{空间传播}
+对任意 $K_1\Subset\Omega$，存在紧集 $K_2\Subset\Omega$ 含 $K_0\cup K_1$，以及常数 $C>0,\ 0<\beta<1$，使每个 $\Omega$ 上的复 Helmholtz 解 $w$ 满足
+\[
+\sup_{K_1}|w|\le C(\sup_{K_0}|w|)^\beta(\sup_{K_2}|w|)^{1-\beta}. \tag{9}
+\]
+为证此式，提升为三维调和函数 $V(X,t)=e^{kt}w(X)$。在某中心的球内，把 $V$ 展为齐次调和多项式之和。各次数在球面上相互正交，故 $\int_{B_\rho}|V|^2$ 是 $\sum_{j\ge0}c_j\rho^{2j+3}$，$c_j\ge0$。Cauchy--Schwarz 即给出
+\[
+\|V\|_{L^2(B_{2r})}
+\le\|V\|_{L^2(B_r)}^{1/2}\|V\|_{L^2(B_{4r})}^{1/2}
+\]
+只要闭大球在定义域内。对 $K_1$ 的每个点，从 $K_0$ 中心到它取一条 $\Omega$ 内道路，放在 $t=0$ 平面。取 $r$ 小于 $K_0$ 半径且使沿途每个闭 $4r$ 球都在 $\Omega\times\mathbb R$ 内。沿道路取有限个中心，相邻间距小于 $r$。下一中心的 $r$ 球含于前一中心的 $2r$ 球。迭代上式，首球用 $\sup_{K_0}|w|$，所有大球用其空间投影上的上界，因 $|t|\le4r$ 提升因子有界。末球用调和均值估计在半径 $r/2$ 内控制上确界。以有限条这样的链覆盖 $K_1$，把所用大球闭投影并入 $K_2$，取各链所得指数的最小值即得式 (9)。指数可依空间紧集，完全独立于 $z,n$。
+
+对 $w_n=P_{n+1}-P_n$ 用式 (9)。由式 (7)--(8) 及 $(n+1)\log(n+1)\sim n\log n$，
+\[
+\sup_{K_1\times A}|w_n|\le \exp\{-\beta n\log n+o_{K_1,A}(n\log n)\}.
+\]
+固定 $K_1,A$ 后此界可求和，故同一列 $P_n$ 在每个乘积紧集上收敛到 $\mathcal U$。局部一致极限关于 $z$ 全纯，提升 $e^{kt}\mathcal U$ 调和，从而 $\mathcal U$ 解 Helmholtz 方程。由式 (8) 和唯一延拓，$\mathcal U=U_*$ 于整个 $F_N\times\mathbb C^\times$。再对每个 $z\in E$ 由 $\Omega$ 连通性得 $\mathcal U(\cdot,z)=u_z$，无需特定样本被反复选为节点。
+
+\step{局部联合复化}
+对 $X_0\in\Omega$，以 $(X_0,0)$ 为中心取闭三维球半径 $R$，紧含于 $\Omega\times\mathbb R$。在以球心为原点的坐标中，提升的 Poisson 核为
+\[
+\frac{R^2-W\cdot W}{4\pi R(R^2-2\xi\cdot W+W\cdot W)^{3/2}},
+\qquad |\xi|=R,\quad W=(X-X_0,0).
+\]
+当 $X$ 复化且 $|W|<R/4$，分母幂的底数与 $R^2$ 相差至多 $9R^2/16$。取在 $R^2$ 为正的分支，核对 $X$ 全纯且与参数 $z$ 无关。球面边值对 $z$ 全纯并在每个紧环域上一致有界。积分给出同一空间复邻域与整个 $\mathbb C^\times$ 乘积上的联合全纯延拓。
+
+\subsection{在极限方向延拓零弧}
+
+由 $\mathcal H^h(K)=\infty$ 知 $E$ 无限。取不同的 $z_\nu=e^{i\theta_\nu}\in E$ 趋于 $z_0=e^{i\theta_0}$，角度在同一局部坐标中趋于 $\theta_0$。极限方向可以不属于 $E$。例如取标准三分 Cantor 集各删隙的中点，所得集合每点都孤立，闭包却包含正维集合。此例说明不能单凭闭包很大便在 $E$ 内指定非孤立点。
+
+式 (3) 因联合正则性传至 $\mathcal U(\cdot,z_0)$。在每个矩形任取内横坐标，端点异号且竖向导数为正，故 $\ell_j\mathcal U(\cdot,z_0)$ 有一个内点简单零。由实解析隐函数定理，对
+\[
+\ell_j\big(\mathcal U((x,y),e^{i\theta})\big)=0
+\]
+可在 $J_j\times I$ 上得到实解析图像 $y=g_j(x,\theta)$。令 $J_j\subset I_j$，图像值在 $(a_j,b_j)$，将有限个角邻域交成同一开区间 $I\ni\theta_0$。对充分大的 $\nu$，式 (3) 保障每条竖线的零点唯一。由于实际壁图像贯穿横区间，$g_j(x,\theta_\nu)$ 必属于该样本的壁。因此对每个固定 $x\in J_j$，互补实分量在该图像上的值是 $\theta$ 的实解析函数，沿 $\theta_\nu$ 为零。由恒等定理，
+\[
+\mathcal U((x,g_j(x,\theta)),e^{i\theta})=0
+\quad (x\in J_j,\ \theta\in I). \tag{10}
+\]
+
+若全部 $g_j$ 均不随 $\theta$ 变化，则这些样本每个对应分量的边界都共享同一段开弧。正则解析 Jordan 曲线共享开弧即相等。具体地，在第一条曲线上考察两曲线局部重合的点集。它非空且开，在其极限点处两条曲线都经过该点且切线相同，可在同一坐标中表示为解析图像。积聚的重合点迫使图像局部相同，故该点集亦闭。用连通性和对称性得到整条曲线相等。各分量由有界内部唯一确定，记录覆盖全部分量，所以沿该序列尾部竞争者是同一固定障碍，且不同于 $D_*$。这和引理 \ref{pair} 矛盾。
+
+于是某个 $\partial_\theta g_j$ 在一点非零。由逆函数定理，$(x,\theta)\mapsto(x,g_j(x,\theta))$ 的像含非空开集，由式 (10) 得到所要求的开集。
+
+这就证明了命题 \ref{sweep-thm}。
+
+\section{沿复化路径排除运动零弧}
+\begin{prop}\label{exclude}
+设 $\Omega$ 如命题 \ref{sweep-thm}，且 $\U$ 满足其中前两项。记 $\mathcal N$ 为该命题中的实方向零点集。设 $P$ 为实系数二分量多项式，$P(0)=0$，且
+\[
+X(r)=re_1+P(1/r)\in\Omega\qquad (1\le r<\infty).
+\]
+则 $\{r\in[1,\infty):X(r)\in\mathcal N\}$ 有限。因此 $\mathcal N$ 没有内点。
+\end{prop}
+
+\subsection{构造路径和单值延拓}
+
+先说明沿路径有限性为何足够。若某个非空开集 $B_0\subset\mathcal N$ 存在，取连续路径 $Y:[1,\infty)\to\Omega$，使 $Y(1)\in B_0$ 且对充分大的 $r$ 有 $Y(r)=re_1$。这可由开连通集的道路连通性及整片远区得到。函数
+\[
+W(t)=Y(1/t)-t^{-1}e_1\quad(0<t\le1),\qquad W(0)=0
+\]
+连续。在 $[0,1]$ 上逐分量用实多项式一致逼近 $W$，减去多项式的常数项至多使误差加倍。紧路径段与 $\Omega^c$ 有正距离，尾段到 $\Omega^c$ 的距离趋于无穷。取误差充分小，所得 $X$ 满足命题的路径条件且 $X(1)\in B_0$。由连续性，$X$ 在某个非退化实区间内落入 $B_0$，与有限性矛盾。
+
+以下固定任一满足条件的 $X$。对实 $r\ge1$ 先定义
+\[
+F(r,z)=e^{-ikr}\mathcal U(X(r),z).
+\]
+由条件 1，每个此类 $r$ 都是某个开圆盘的圆心，在该盘与 $\mathbb C^\times$ 的乘积上 $F$ 联合全纯。圆盘可取足够小，使其实直径上的 $X$ 值均在相应实邻域内。任意两个圆心在实轴上的圆盘若相交，其交集凸且共轭对称，含一个实开区间。对每个固定 $z$ 用恒等定理即可粘合各盘上的 $F$。
+
+远端取凸域
+\[
+\Sigma_a=\{r\in\mathbb C:\operatorname{Re}r>a,\quad
+ |\operatorname{Im}r|<\tan(\pi/5)\operatorname{Re}r\}.
+\]
+取 $a$ 充分大。对 $y\in\Gamma$ 令
+\[
+R_y(r)=r\left(\frac{(X(r)-y)\cdot(X(r)-y)}{r^2}\right)^{1/2}.
+\]
+括号内为 $1-2y_1/r+O(|r|^{-2})$，对 $y$ 一致。取 $1$ 附近值为 $1$ 的平方根分支，则
+\[
+R_y(r)=r-y_1+O(|r|^{-1}),\qquad
+\partial_{\nu_y}R_y=\frac{(y-X(r))\cdot\nu_y}{R_y}=O(1).
+\]
+在远实轴上这正是距离和对应法导数。再增大 $a$，可使 $|R_y|\asymp|r|$ 且 $|\arg(kR_y)|<\pi/3$，远离 Hankel 函数的主支割线。将第 2 节层势表示中的实距离换成 $R_y$，被积函数在参数紧集上一致有界，积分给出 $\Sigma_a\times\mathbb C^\times$ 上的联合全纯函数。每个圆盘与 $\Sigma_a$ 若相交，交集仍凸且共轭对称，含实开区间。沿此实区间两种表示相等，故得到一个共轭对称的连通域 $O$，包含 $[1,\infty)$ 与 $\Sigma_a$，其上 $F$ 单值全纯。这里全程只比较实际有实交叠的定义域。
+
+定义
+\[
+H(r,z)=\overline{F(\bar r,1/\bar z)} .
+\]
+这是 $O\times\mathbb C^\times$ 上的全纯函数。对实 $r$ 和 $|z|=1$，有 $H=\bar F$，故所求零点都是 $F,H$ 的公共根。
+
+\subsection{归一化远区估计}
+
+记 $\Delta(r,z)=d(z)\cdot X(r)-r$。由 \cite[式 10.17.5]{dlmf} 的固定阶扇形渐近，对 $\nu=0,1$ 一致有
+\[
+|H_\nu^{(1)}(kR_y)|\le C|r|^{-1/2}e^{-k\operatorname{Im}R_y}.
+\]
+法导数使用 \cite[式 10.6.3]{dlmf} 的 $(H_0^{(1)})'=-H_1^{(1)}$。因 $y_1$ 为实数，
+$\operatorname{Im}R_y=\operatorname{Im}r+O(|r|^{-1})$。归一化因子 $e^{-ikr}$ 的模为 $e^{k\operatorname{Im} r}$。由密度估计及 $\Gamma$ 的有限长度，得到
+\[
+F=e^{ik\Delta}+A_+,\qquad H=e^{-ik\Delta}+A_-,
+\qquad |A_\pm(r,z)|\le C |r|^{-1/2} e^{L m(z)}. \tag{11}
+\]
+第二式及其界直接由共轭反演得到，因为 $X(\bar r)=\overline{X(r)}$，
+$d(1/\bar z)=\overline{d(z)}$ 且 $m(1/\bar z)=m(z)$。因此两个辐射符号在同一复扇形上同时受控。
+
+在 $z=1$ 时，$\Delta=P_1(1/r)=O(|r|^{-1})$，故
+\[
+F(r,1)=1+O(|r|^{-1/2})\qquad(r\in\Sigma_a).
+\]
+再增大远区阈值，可设 $F(r,1)\ne0$ 于所用的远扇形。记
+\[
+E_0=\{r\in O:F(r,1)=0\},\qquad G=O\setminus E_0 .
+\]
+$E_0$ 相对闭且离散，$G$ 连通。事实上，$O$ 中任意两点间的紧折线路径只遇到有限个被删点，可用小圆弧绕开。对每个 $r\in G$，$F(r,\cdot)$ 在 $\mathbb C^\times$ 上不恒为零，因而每个紧环域内只有有限个根。
+
+\subsection{公共根的局部平均}
+
+令
+\[
+\mathcal C=\{(r,z)\in G\times\mathbb C^\times:F(r,z)=H(r,z)=0\},
+\quad Z=\{\mathcal C\text{ 中的非孤立点}\}.
+\]
+$Z$ 相对闭，因为 $\mathcal C$ 闭且聚点集闭。$Z$ 的每个纤维都允许为空或为无穷集。下文只在一个固定根的邻域内计数。
+
+\begin{lemma}[局部平均]\label{mean}
+取 $(b,w)\in Z$。对该点附近任一全纯函数 $\phi(r,z)$，存在 $b$ 的小圆盘 $D$ 和 $D$ 上的全纯函数 $g$，满足 $g(b)=\phi(b,w)$。对每个 $r\in D\setminus\{b\}$，$g(r)$ 是 $\phi$ 在同一纤维附近有限个 $Z$ 点上的算术平均，允许重数。此断言局部只需 $F(b,\cdot)$ 在 $w$ 附近不恒为零。
+
+\end{lemma}
 \begin{proof}
-对实 $X$ 定义
+取圆盘 $V\Subset\mathbb C^\times$，使 $F(b,\cdot)$ 在 $\bar V$ 仅有根 $w$，其零点阶数为 $d\ge1$。取盘足够小，使其闭包和一个基底邻域的乘积包含在 $\phi$ 的定义域内。缩小 $D$，使 $F$ 在 $D\times\partial V$ 上无零点，且 $F(r,\cdot)$ 在 $V$ 内按重数恰有 $d$ 个根，记为无序多重集 $\{\xi_1,\ldots,\xi_d\}$。对任意在所用闭圆盘邻域全纯的 $u$，有
 \[
- \V(X,z)=\overline{\U(X,1/\overline z)}.
+\sum_{j=1}^d u(r,\xi_j)=
+\frac1{2\pi i}\int_{\partial V}
+ u(r,\xi)\frac{\partial_\xi F(r,\xi)}{F(r,\xi)}\,d\xi. \tag{12}
 \]
-该族对 $z$ 全纯，空间复化时相应取 $\overline{\U(\overline X,1/\overline z)}$。真实方向上 $\V=\overline{\U}$。在远区，$d(1/\overline z)=\overline{d(z)}$，故 $\V$ 的平面波部分为 $p^{-1}$，散射部分为入射型 Hankel 层势，其密度仍满足 \eqref{density}。
+由留数定理，右侧全纯并按 $F$ 的纤维零点的阶数计数。
 
-\step{一条通向远区的解析路径}
-若 $B$ 存在，取 $\Omega$ 内的连续路径 $Y(r)$，$r\geq1$，从 $B$ 内出发，在大 $r$ 时等于 $re_1$。函数 $Y(r)-re_1$ 在 $1/r\in[0,1]$ 上连续，零端取零。用实向量多项式 $P$ 一致逼近，并减去常数项以令 $P(0)=0$。紧路径段与 $\Omega$ 的补集正距分离，尾段在整片远区，故可使
+考虑关于 $t$ 的首一多项式
 \[
- X(r)=re_1+P(1/r)\in\Omega\quad(r\geq1),\qquad
- X(r)\in B\quad(r\in J)
+Q(r,t)=\prod_{j=1}^d(t-H(r,\xi_j))=\sum_{\ell=0}^d a_\ell(r)t^\ell .
 \]
-对某个非空实开区间 $J$ 成立。于是
-\[
- F(r,z)=\U(X(r),z),\qquad H(r,z)=\V(X(r),z)
-\]
-在每个 $r\in J$ 有公共方向根。沿实射线使用引理 \ref{interpolate} 给出的共同复邻域，在实中心圆盘上延拓；相交圆盘有实交叠，延拓一致。
+取 $u=H^j$ 代入 (12)，再用 Newton 恒等式，得各 $a_\ell$ 全纯。设 $m$ 是满足 $a_m\not\equiv0$ 的最小指标。缩小 $D$ 后，$a_m$ 在 $D\setminus\{b\}$ 上无零点。因此每个穿孔纤维在 $V$ 内恰有 $m$ 个公共根，按 $F$ 的零点阶数计。中心纤维在 $V$ 内只有一个不同的根 $w$，而 $(b,w)$ 非孤立，故 $m\ge1$。
 
-在远端，设 $\Sigma=\{r:|r|>R_0,\ |\arg r|<\gamma\}$，固定 $0<\gamma<\pi/4$。对 $y\in\partial D_*$，取复距离
-\[
- R_y(r)=\sqrt{(X(r)-y)\cdot(X(r)-y)}
-       =r-y_1+O(1/r).
-\]
-平方根分支由正实远区确定；将 $r^2$ 提出后其余因子一致接近 $1$，法向导数 $\partial_{\nu_y}R_y$ 也一致有界。由 \eqref{layer} 及其共轭表示，$F,H$ 均全纯延拓至 $\Sigma\times\Cs$。可取有限实中心圆盘链到达扇形内部，再接上扇形，得到同一连通域 $O$。例如仅在扇形起点附近接合，使交叠连通并与实轴相交。
+固定 $r_1\in D\setminus\{b\}$。用互不相交的小圆盘分别圈住 $F(r_1,\cdot)$ 在 $V$ 内各个不同的根。$r$ 靠近 $r_1$ 时，各小圆盘内的 $F$ 根数按重数不变。在围住非公共根的圆盘内，可使 $H$ 始终无零点。在围住公共根的所有圆盘中，$F$ 根数之和恰为 $m$，也正好等于必须出现的公共根数，所以其中每个 $F$ 根都是公共根。圆盘可任意缩小，由此每个这样的中心公共根都是非孤立点。对每个 $r_1$ 重复此论证，所有穿孔纤维内的局部公共根均属 $Z$。
 
-\step{两个辐射符号}
-写 $F=p(X(r),z)+s_+$、$H=p(X(r),z)^{-1}+s_-$。由 \eqref{density}，以及固定阶 $H_0^{(1)},H_1^{(1)}$ 与 $H_0^{(2)},H_1^{(2)}$ 的复扇形渐近 \cite{dlmf}，一致地
-\begin{equation}\label{out}
- |s_\pm(r,z)|\leq C|r|^{-1/2}\exp\big(\mp k\operatorname{Im}r+Lm(z)\big).
-\end{equation}
-关键在于层势支承固定有界，$r$ 的指数因子同密度的 $z$ 依赖分离。特别地
-\begin{equation}\label{anchor}
- e^{-\ii kr}F(r,1)=1+O(|r|^{-1/2}),
-\end{equation}
-因 $X_1(r)=r+O(1/r)$。增大 $R_0$ 后该量模长至少为 $1/2$。引理 \ref{projection} 适用于 $F,H$，且删去 $F(r,1)=0$ 的点不影响此远扇形。于是公共一维零集 $Z$ 在 $\Sigma$ 的投影稠密。
+在围住公共根的小圆盘上对 $u=\phi$ 使用 (12)，加总再除以 $m$。该值与小圆盘选择无关，因而在穿孔盘上给出单值全纯函数 $g$。当 $r\to b$，全部 $d$ 个 $F$ 根都趋于 $w$，故 $g(r)\to\phi(b,w)$。可去奇点定理给出结论。这里 $m$ 可以小于 $d$，无需在中心把全部 $d$ 个根作为贯穿邻域的公共根。\end{proof}
 
-在任一公共根上，对 \eqref{out} 两个不等式相乘，再分别取对数，得
-\begin{align}
- 1&\leq C^2 |r|^{-1}e^{2Lm(z)},\label{escape}\\
- k|\operatorname{Im}(d(z)\cdot X(r)-r)|
- &\leq Lm(z)+\log C-\tfrac12\log|r|.\label{phase0}
-\end{align}
-由 \eqref{escape}，充分远处的根均在 $|z|>2$ 或 $|z|<1/2$。把两部分分别记作 $\sigma=+1,-1$，在对应部分令 $\zeta=z^\sigma$，故 $|\zeta|>2$。设 $q_0(\zeta)=(\zeta+\zeta^{-1})/2$。由 $d(z)\cdot X(r)=r q_0(\zeta)+O(m(z)/|r|)$，
-\[
- |\zeta|\geq c\log|r|,\qquad
- |\operatorname{Im}(r(q_0(\zeta)-1))|\leq C|\zeta|.
-\]
-展开 $2(q_0(\zeta)-1)=\zeta+\zeta^{-1}-2$，得到
-\begin{equation}\label{phase}
- \frac{|\operatorname{Im}(r\zeta)|}{|r\zeta|}
- \leq C\left(\frac1{|r|}+\frac1{|\zeta|}\right)
- \leq \frac{C'}{\log |r|}.
-\end{equation}
-两个分量在这一步有同样的限制。
+\subsection{比较原理与投影}
 
-\step{固定纤维的根数}
-对每个符号考虑整函数 $f_{r,\sigma}(t)=e^{-\ii kr}F(r,e^{\sigma t})$。由 \eqref{anchor} 中心模长至少 $1/2$，由 \eqref{out} 和平面波显式公式，
-\[
- \log^+ |f_{r,\sigma}(t)|\leq C(1+|r|)e^{|t|}.
-\]
-对 $2<|\zeta|\leq L_1$ 中的每个根，选取一个 $t=\log\zeta$，$|\operatorname{Im}t|\leq\pi$。它落在 $|t|<R=\log L_1+\pi+1$。在半径 $2R$ 用 Jensen 公式，半径 $R$ 内每根按重数至少贡献 $\log2$。故根数至多为 $C(1+|r|)L_1^2$。此估计控制 $Z$ 的投影重数：在每个根处，$Z$ 的局部约化定义方程整除 $F$，限制到固定 $r$ 后 $F$ 不恒零，所以各分支投影次数之和不超过 $F(r,\cdot)$ 的零阶。取对数坐标不会改变局部重数。
+\begin{lemma}[比较原理]\label{maximum}
+设 $D\Subset G$ 为非空连通开集，$Z_{\bar D}=Z\cap(\bar D\times\mathbb C^\times)$。设实值连续函数 $u$ 在 $Z_{\bar D}$ 上满足以下条件。
 
-\step{全纯矩与相位矛盾}
-在对应部分令 $w=1/\zeta$。根一致避开 $|w|=1$，故变换后曲线在 $\Sigma\times\{0<|w|<1\}$ 中相对闭。上一步正是 \eqref{Ncond}，在每个 $r$ 可用常数 $C(1+|r|)$。引理 \ref{trace} 给出全纯函数
-\begin{equation}\label{moment}
- T_\sigma(r)=\sum_{(r,z)\in Z,\ |z^\sigma|>2}(r z^\sigma)^{-6},
- \qquad |T_\sigma(r)|\leq C|r|^{-5}.
-\end{equation}
-末式直接在该纤维使用 \eqref{finite}。由 \eqref{phase}，$r\zeta$ 的辐角距 $\pi\mathbb Z$ 至多 $C/\log |r|$。六为偶数，故求和各项都在正实轴周围半角 $C'/\log|r|$ 的扇形中。再增大起始半径后，扇形半角小于 $\pi/4$。于是
+\begin{enumerate}
+\item 在基底内点上方，$u$ 局部为环境空间中一个全纯函数的实部。
+\item $\{(r,z)\in Z_{\bar D}:u(r,z)\ge0\}$ 紧。
+\item 对 $r\in\partial D$ 上方的全部 $Z$ 点，$u\le0$。
+\end{enumerate}
+则 $u\le0$ 在 $Z_{\bar D}$ 上处处成立。
+
+\end{lemma}
+\begin{proof}
+若有正值，紧性保证正最大值 $M$ 能取到。达到 $M$ 的点集投影为 $D$ 中非空紧集 $K$。任取 $b\in K$ 和其上一个最大点 $(b,w)$。将引理 \ref{mean} 应用于 $u=\operatorname{Re}\phi$。所得 $\operatorname{Re}g$ 在小圆盘内调和，处处不超过 $M$，在 $b$ 等于 $M$。调和强最大值原理表明其恒等于 $M$。每个邻近穿孔纤维的有限平均中，各项均不超过 $M$，故各项均等于 $M$。于是 $K$ 也是开集。它在 $D$ 中既开又闭，只能等于 $D$，与 $D$ 为非空平面开集而 $K$ 紧矛盾。\end{proof}
+
+\begin{lemma}[稠密投影]\label{dense}
+若 $Z\ne\varnothing$，则其第一坐标投影 $\pi Z$ 在 $G$ 中稠密。
+
+\end{lemma}
+\begin{proof}
+令 $W=G\setminus\overline{\pi Z}^{\,G}$。若 $b\in W$，任取 $\overline{D(b,T)}\subset G$，再取 $0<t<T$ 使 $\overline{D(b,t)}\subset W$。在该大闭盘上，$F(r,1)$ 一致远离零，由连续性全部 $F$ 根一致避开 $1$。故
 \[
- \operatorname{Re} T_\sigma\geq0,\qquad
- |\operatorname{Im} T_\sigma|\leq\frac{C}{\log|r|}\operatorname{Re} T_\sigma .
+q(z)=\frac{z}{(z-1)^2}
 \]
-若某个符号在这个扇形内有一根，则相应实部至少在一点为正，调和强极小值原理给出实部处处为正。右半平面主支对数 $L_\sigma=\log T_\sigma$ 因而全纯，且
-\begin{equation}\label{log}
- |\operatorname{Im} L_\sigma|\leq C/\log|r|,\qquad
- \operatorname{Re} L_\sigma\leq C-5\log|r|.
-\end{equation}
-对大正实数 $R$，取固定小 $a>0$ 使 $B(R,aR)\subset\Sigma$。调和函数 $\operatorname{Im}L_\sigma$ 的内部梯度估计与 Cauchy--Riemann 方程给出
+在这些根上无零无极点，且 $\log|q(z)|\le C_T$。当 $z\to0$ 或 $|z|\to\infty$ 时，$\log|q(z)|\to-\infty$。
+
+在环域 $t<|r-b|<T$ 上方对每个 $N>0$ 考虑
 \[
- \left|\frac{\dd}{\dd R}\operatorname{Re}L_\sigma(R)\right|
- \leq\frac{C}{R\log R}.
+u_N(r,z)=\log|q(z)|-C_T-N\log\frac{|r-b|}{T}.
 \]
-沿正轴积分后 $\operatorname{Re}L_\sigma(R)\geq-C_1-C_2\log\log R$，与 \eqref{log} 矛盾。两种符号都不可能有根，故 $Z$ 的投影遗漏一个开扇形，与引理 \ref{projection} 矛盾。
+它局部是全纯函数的实部。外圆上 $u_N\le0$，内圆无 $Z$ 点。每个固定 $N$ 的非负水平集被限制在同一个紧基底和某个紧 $z$ 环域内，由 $Z$ 相对闭而紧。引理 \ref{maximum} 给出 $u_N\le0$。若开环域上方有一个 $Z$ 点，则固定此点让 $N\to\infty$ 即矛盾。因此 $D(b,T)$ 整个包含于 $W$。
+
+这说明 $W$ 在 $G$ 中也闭。确实，对 $c\in G\cap\overline W$ 取 $\overline{D(c,3s)}\subset G$，再取 $b\in W\cap D(c,s)$，上一段给出 $c\in D(b,2s)\subset W$。由 $G$ 连通，$W$ 只能为空或全体。若 $Z$ 非空则 $W$ 为空。\end{proof}
+
+投影结论允许缺掉个别纤维，例如 $rz=1$ 在 $r=0$ 丢失根。比较中无需沿预定路径跟踪任何一支根。
+
+\subsection{四次幂与扇环屏障}
+
+在 $\Sigma_a$ 中任一公共根上，由 (11) 的两个等式和两个上界同时得到
+\[
+e^{k|\operatorname{Im}\Delta(r,z)|}\le C |r|^{-1/2}e^{Lm(z)}. \tag{13}
+\]
+故 $m(z)\ge(\frac12\log|r|-\log C)/L$。增大远区阈值后，所有公共根均满足 $m(z)\ge4$，并有 $|\operatorname{Im}\Delta|\le C_1m(z)$。定义全纯函数
+\[
+Y(r,z)=r(d_1(z)-1)=r\frac{(z-1)^2}{2z}.
+\]
+由于 $\Delta-Y=d(z)\cdot P(1/r)=O(m(z)/|r|)$，有
+\[
+|\operatorname{Im}Y|\le C_2 m(z),\qquad
+|Y|=|r|\frac{|z-1|^2}{2|z|}
+\ge\frac{|r|}{2}(m(z)-2)\ge\frac{|r|m(z)}4.
+\]
+这同时控制 $z\to0$ 与 $|z|\to\infty$。因 $|\operatorname{Im}Y|/|Y|\le4C_2/|r|$，可使该比值至多 $1/4$。对任一这样的根，
+\[
+\operatorname{Re}(Y^4)
+=|Y|^4-8(\operatorname{Re}Y)^2(\operatorname{Im}Y)^2
+\ge\frac12|Y|^4
+\ge\frac{|r|^4 m(z)^4}{512}
+\ge\frac{|r|^4}{2}. \tag{14}
+\]
+
+固定充分大的 $A$，使 $|r|\ge A,\ |\arg r|\le\pi/6$ 的闭扇区包含于 $\Sigma_a\cap G$，且 (14) 均成立。对 $R>A$ 取扇环
+\[
+D_R=\{r=\rho e^{i\theta}: A<\rho<R,\ |\theta|<\pi/6\}
+\]
+和调和函数
+\[
+h_R(r)=\frac R2\operatorname{Re}\big(r^3-A^6r^{-3}\big)
+=\frac R2(\rho^3-A^6\rho^{-3})\cos(3\theta).
+\]
+在内圆弧和两条径边上 $h_R=0$，在外圆弧上 $h_R\le R^4/2$。因此
+\[
+u_R(r,z)=h_R(r)-\operatorname{Re}\big(Y(r,z)^4\big)
+\]
+在边界上方的全部 $Z$ 点上非正。对每个固定 $R$，$h_R$ 在 $\bar D_R$ 上有界，(14) 中带 $m(z)^4$ 的界把 $u_R\ge0$ 限制在一个紧 $z$ 环域内。故引理 \ref{maximum} 适用，得
+\[
+h_R(r)\le\operatorname{Re}\big(Y(r,z)^4\big)
+\qquad ((r,z)\in Z,\ r\in D_R).
+\]
+若存在一个固定的 $(r,z)\in Z$，满足 $|r|>A$ 且 $|\arg r|<\pi/6$，则可令 $R>|r|$ 任意增大。左端关于 $R$ 为严格正系数的一次函数，右端为固定有限值，矛盾。于是 $\pi Z$ 遗漏整个非空开扇形。引理 \ref{dense} 给出
+\[
+Z=\varnothing .
+\]
+
+这里证明的是不存在非孤立公共根。远区仍可能有孤立的复方向公共根，整个比较过程都允许这种情况。
+
+\subsection{补回被删的基点并证明有限性}
+
+对 $|z|=1$ 有 $m(z)=2$。由 (13)，一切充分大的实 $r$ 均无单位方向公共根。若所求实参数仍有无穷多个，取互异的 $r_n\to b\in[1,\infty)$ 和对应的 $z_n\to w\in S^1$，其中已利用有界实区间和单位圆的紧性取子列。可设 $r_n\ne b$。若 $b\in G$，则 $(b,w)\in Z$，矛盾。
+
+若 $b\in E_0$，因 $F(\cdot,1)\not\equiv0$，存在最小非负整数 $j$ 使 $\partial_r^jF(b,\cdot)\not\equiv0$。在 $b$ 附近以 Taylor 展开除去公共因子，令
+\[
+\widetilde F(r,z)=F(r,z)/(r-b)^j,\qquad
+\widetilde F(b,z)=\partial_r^jF(b,z)/j! .
+\]
+该函数联合全纯，且 $\widetilde F(b,\cdot)$ 在 $w$ 附近不恒为零。$\widetilde F,H$ 在 $(b,w)$ 有非孤立公共根，因为所有 $(r_n,z_n)$ 仍是公共根且收敛到该点。引理 \ref{mean} 给出每个充分近的穿孔纤维中都有非孤立公共根。取盘使其中无其他 $E_0$ 点，这些穿孔纤维属于 $G$，而在其上 $\widetilde F,H$ 的公共根与 $F,H$ 的公共根局部完全相同，又与 $Z=\varnothing$ 矛盾。
+
+由此得到沿路径有限性。本节开头的路径构造给出 $\mathcal N$ 内点为空，命题 \ref{exclude} 得证。
+
+\section{例外集的大小与单次测量}
+
+\subsection{把例外集本身写成紧集的可数并}
+由命题 \ref{sweep-thm} 和 \ref{exclude}，每个 $\overline{E_R}$ 都满足 $\HH^h(\overline{E_R})<\infty$。这已给出外测度控制。不过 $\overline{E_R}$ 可能包含没有碰撞的方向。下面独立证明 $B$ 是 $F_\sigma$ 集，从而得到定理 \ref{main} 中的集合等式。
+
+对正整数 $q,M$，考虑具有以下性质的碰撞样本 $(z,D)$。
+\begin{enumerate}
+\item $D$ 有 $q$ 个分量。每个分量边界由周期 $2\pi$ 的正则解析嵌入 $\gamma_j$ 给出，两个实坐标函数在条带 $|\operatorname{Im}t|<1/M$ 上有模不超过 $M$ 的全纯延拓。在实轴上要求
+\[
+ |\gamma_j(t)-\gamma_j(s)|\ge M^{-1}|e^{\ii t}-e^{\ii s}|.
+\]
+\item 不同分量的闭包距离至少为 $1/M$，并且 $d_H(\overline D,\overline{D_*})\ge1/M$。
+\item 把实际总场在 $\overline D$ 上补零得到 $V$，要求
+$\|V\|_\infty\le M$ 和 $|V(X)-V(Y)|\le M|X-Y|$ 对所有实点成立。
+\end{enumerate}
+每个样本都进入某个这样的类。事实上，闭解析曲线可用按比例调整的弧长作周期参数。紧性给出公共复条带，正则性和单射性给出下 Lipschitz 界。障碍是正则开集，不同障碍的闭包不同。外域总场和梯度有界，在边界附近由跨界延拓得到，在远区由层势、Hankel 渐近和入射波公式得到。若线段经过障碍，从两端分别到首次接触点用梯度界，中间两接触点的场值同为零。故补零后仍有全局 Lipschitz 界。
+
+记这一类样本的方向投影为 $B_{q,M}$。从任意样本序列中取子列使方向收敛。由 Montel 定理，所有参数化可在条带的紧子集上同时局部一致收敛。极限保留下 Lipschitz 界，给出正则解析 Jordan 曲线。相应的填充闭域按 Hausdorff 距离收敛。为看清这一点，设两条对应曲线的一致距离为 $\delta$。距极限曲线大于 $\delta$ 的点在两条曲线间的直线同伦中不会被扫过，故绕数相同，内外归属相同。其余点到两条边界的距离都至多为 $2\delta$。因此极限各分量闭包仍互离，有限个互离闭 Jordan 域的补集连通，且该障碍与 $D_*$ 仍不同。
+
+由 Arzelà--Ascoli 定理及对角取列，补零场在平面紧集上局部一致收敛到同样有界且 Lipschitz 的 $V$。由 $|V_n(X)|\le M\,\operatorname{dist}(X,\overline{D_n})$ 和闭包的 Hausdorff 收敛，$V$ 在极限闭障碍上恒为零。在极限外域任意紧含的小球上，样本最终都解 Helmholtz 方程。取分布极限并用调和提升，知 $V$ 在该外域是经典解。所有样本的障碍位于同一大圆内，故圆外 $V$ 等于极限方向的目标总场。这样 $V$ 具有正确的入射、辐射及外部零迹条件。由外问题唯一性，这个极限障碍仍给出同一远场。于是 $B_{q,M}$ 紧，且
+\[
+ B=\bigcup_{q,M} B_{q,M}
+   =\bigcup_{q,M,R}\left(B_{q,M}\cap\overline{E_R}\right).
+\]
+每个交集都是有限 $\HH^h$ 测度的紧集。因 $t^s/h(t)\to0$ 对每个 $s>0$ 成立，逐个紧集的 $\HH^s$ 均为零。可数次可加性给出零维结论。
+
+\subsection{越出目标的竞争者}
+令 $B_{\mathrm{out}}$ 表示存在 $D\setminus\overline{D_*}\ne\varnothing$ 的碰撞见证的那些方向。接下来不用插值节点。
+
+先验证对任何固定外点 $X\in E_{D_*}$，全体实方向的 $U_*(X,z)$ 不会同时为零。取出射 Dirichlet Green 函数 $G(Y,X)=\Phi(Y,X)+s^X(Y)$，其中 $s^X$ 是边界值 $-\Phi(\cdot,X)$ 的外部出射解。设 $\omega\in S^1$，写 $p_{-\omega}(Y)=e^{-ik\omega\cdot Y}$，$U_{-\omega}$ 为对应的总场。取包住 $X$ 和障碍的大圆 $C_R$，用 Green 公式及 $\left(\Delta_Y+k^2\right)G=-\delta_X$，有
+\[
+U_{-\omega}(X)=
+\int_{C_R}(G\partial_r U_{-\omega}-U_{-\omega}\partial_rG)\,ds .
+\]
+障碍边界项因两函数均为零而消失。圆上的积分中，把 $U_{-\omega}$ 换成 $p_{-\omega}$ 不改其值。两出射场形成的反对称积分在圆外由 Green 公式与半径无关，又因 Sommerfeld 条件和 $O(r^{-1/2})$ 衰减在无穷远趋于零。对 $G$ 在圆外作出射 Green 表示并取远场，利用 $\Phi$ 的远场常数 $c_k=e^{\ii\pi/4}/\sqrt{8\pi k}$，得到
+\[
+G^\infty(\omega,X)=c_k\int_{C_R}
+(G\partial_r p_{-\omega}-p_{-\omega}\partial_rG)\,ds
+=c_k U_{-\omega}(X).
+\]
+如所有实方向总场均在 $X$ 消失，则 $G^\infty=0$。Rellich 与唯一延拓给出 $G=0$ 于连通的 $E_{D_*}\setminus\{X\}$，这和 $\Phi$ 的对数极点及 $s^X$ 在 $X$ 的正则性矛盾。
+
+现取 $z\in B_{\mathrm{out}}$ 的一个见证。在 $E_{D_*}$ 内从远处走向 $D\setminus\overline{D_*}$ 内一点，路径首次接触 $\overline D$ 的位置仍在 $E_{D_*}$。在此处取一小块矩形，候选壁把矩形分为两侧，外侧连通且与路径接触前的尾段相交，故外侧属于无界共同外部。由 Rellich，$U_*(\cdot,z)$ 在这段壁上为零。此弧上的法导数不能处处为零，否则零 Cauchy 数据会使目标场恒零。只对这一个暴露开弧取式 (3) 的有理矩形记录，闭矩形紧含于 $E_{D_*}$。这里所有样本直接使用共同的 $U_*$。其局部联合复化由第 3 节的 Poisson 表示直接得到。
+
+若某个这样的记录包含无限多个方向，按第 3 节在聚点作隐函数延拓。若图像运动，便在 $E_{D_*}$ 内扫出开集，与命题 \ref{exclude} 矛盾。若图像固定，取该弧上一点 $X$，$U_*(X,z)$ 在无限多个积聚的方向上为零，因参数全纯而对所有实方向为零，与刚才的点源论证矛盾。故每份记录只含有限方向，记录可数，故 $B_{\mathrm{out}}$ 至多可数。由于 $D_*$ 为正则开集，余下不同竞争者均为 $D_*$ 的真子集。
+
+若 $D\subsetneq D_*$，由正则开性 $D_*\setminus\overline D$ 包含开球，故 $|D|<|D_*|$。这完成定理 \ref{main}，也给出推论 \ref{prob} 关于面积的部分。
+
+\subsection{方向概率与对数能量}
+弧长绝对连续的情形由 $\HH^1(B)=0$ 立即得到。设 $\mu$ 的对数能量有限。对 $\mu$ 几乎处处的 $z$，积分 $\int\log(2/|z-w|)\dd\mu(w)$ 有限，因而 $\mu$ 无原子，且
+\[
+ \lim_{r\downarrow0}\mu(B(z,r))\log(2/r)=0 .
+\]
+事实上，左端乘积不大于该点的势在 $B(z,r)$ 上的积分，后者趋于零。
+
+固定一个 $\HH^h$ 有限的紧集 $K$ 和 $\varepsilon>0$。令 $A_j$ 为其中满足
+$\mu(B(z,r))\le\varepsilon h(r)$ 对所有有理 $0<r<1/j$ 成立的点。各 $A_j$ 是 Borel 集，因固定 $r$ 的开球质量关于中心下半连续。取有理半径从下逼近便得一切 $0<r<1/j$ 的同一估计。$A_j$ 递增且其并含 $K$ 的 $\mu$ 几乎所有点。用充分小直径的集合覆盖 $K$，每个与 $A_j$ 相交、直径 $t>0$ 的集合可放入以交点为中心、半径 $2t$ 的球，代价至多 $\varepsilon h(2t)\le2\varepsilon h(t)$。直径为零的集合没有质量。因此 $\mu(A_j)\le2\varepsilon\HH^h(K)$。先令 $j\to\infty$，再令 $\varepsilon\downarrow0$，得 $\mu(K)=0$。用紧集分解即得推论 \ref{prob} 余下的断言。
+
+例外集依赖目标。旋转通常会改变目标。只有目标本身在相应旋转下不变时，旋转后的碰撞才直接归于同一目标。这给出一个无例外方向的情形。
+
+\begin{corollary}[圆盘目标]
+若固定目标是任一圆盘，则对每个 $k>0$，$B_k(D_*)=\varnothing$。竞争者可取自整个 $\D$。
+\end{corollary}
+\begin{proof}
+设 $T(X)=QX+t$ 是绕圆心的旋转，原入射方向为 $d$。若 $U$ 是障碍 $D$ 的总场，则
+\[
+ e^{ik(Qd)\cdot t}U\big(Q^\top(X-t)\big)
+\]
+在 $T(D)$ 的外域以方向 $Qd$ 入射。其散射远场由原远场在 $Q^\top\omega$ 处的值乘以 $e^{ik(Qd-\omega)\cdot t}$ 得到，这从远场展开直接可见。两个远场相等的障碍接受同一变换后仍有相等远场。若圆盘在一个方向存在碰撞，保持圆盘的旋转即给出全方向的碰撞。这与定理 \ref{main} 矛盾。
 \end{proof}
 
-\section{原解析主张的结论与范围}
-\begin{proof}[命题 \ref{main} 的条件性证明草图]
-若 $\hd B_k(D_*)>0$，引理 \ref{sweep} 给出开集 $B$，命题 \ref{exclude} 排除它。因此每个正阶 Hausdorff 外测度都为零。弧长外测度为零给出概率结论，毋须预先给竞争者选取可测参数化。
+对一般目标，本文没有得到全部例外方向的可数性，也不给出带噪声的稳定性估计。
+
+\section{固定目标的全部碰撞对}\label{incidence}
+
+在障碍空间上仍用命题 \ref{fiber} 的距离 $d$，即闭包的 Hausdorff 距离加上对称差面积。在方向与障碍的乘积上用距离 $|z-z'|+d(D,D')$。记
+\[
+ \mathcal I=\{(z,D)\in S^1\times\D:\ D\ne D_*,\
+       F_D(\cdot;z)=F_{D_*}(\cdot;z)\}.
+\]
+这里把远场的第二个自变量写成单位复数。令 $\mathcal C$ 为 $\mathcal I$ 在障碍空间的投影。
+
+\begin{theorem}\label{graphs}
+$\mathcal I$ 是可数个紧图像的并。每个图像上障碍是方向的 Hölder 连续函数，图像的 $\HH^h$ 测度有限。因此 $\mathcal I$ 和 $\mathcal C$ 均为可数个有限 $\HH^h$ 测度紧集的并，二者的 Hausdorff 维数均为零。对每个给定方向，全部竞争者至多可数。
+\end{theorem}
+
+\subsection{同一记录中的局部控制}
+固定第 3 节的记录 $R$。若同一 $z$ 有两个符合记录的障碍，则两个延拓场在整片远区相同，在连通的 $\Omega$ 内也相同。由式 (3) 的竖向严格单调性，每个矩形内相应的壁图像相同。解析 Jordan 曲线由开弧唯一确定，且记录覆盖全部分量，故这两个障碍相同。于是同一记录中的障碍可写成 $D_z$。
+
+设 $z,z'\in E_R$，$\delta=|z-z'|$。同一远区起始盘 $K_0$ 上有
+\[
+\sup_{K_0}|u_z-u_{z'}|
+=\sup_{K_0}|U_*(\cdot,z)-U_*(\cdot,z')|
+\le C\delta.
+\]
+这是由 $U_*$ 的参数全纯性和固定紧环域上的界经 Cauchy 估计得到的，圆上短弧距离至多为弦距的 $\pi/2$ 倍。对 $u_z-u_{z'}$ 用式 (4)、(9)，取 $K_1$ 为全部闭矩形的一个紧邻域。调和提升的内部导数估计给某个 $\beta>0$，满足
+\[
+\max_j\|u_z-u_{z'}\|_{C^1(\overline Q_j)}\le C\delta^\beta,
+\qquad
+\sup_{z\in E_R}\max_j\|u_z\|_{C^2(\overline Q_j)}\le C . \tag{15}
+\]
+可取 $0<\beta<1$。第二项直接来自式 (4)。
+
+固定第 $j$ 个矩形，略去 $j$。写 $f_z=\ell_j u_z$，实际图像为 $y=g_z(x)$。竖导数下界 $c>0$ 给出
+\[
+|g_z(x)-g_{z'}(x)|\le c^{-1}\|f_z-f_{z'}\|_\infty.
+\]
+在 $g'_z=-f_{z,x}/f_{z,y}$ 中用式 (15) 和梯度对空间变量的一致 Lipschitz 界，得
+\[
+\|g_z-g_{z'}\|_{C^1(J)}\le C\delta^\beta,
+\qquad
+\sup_z\|g_z\|_{C^1(J)}\le C,
+\]
+其中 $J=[x_0-b,x_0+b]$ 是横区间内固定闭子区间，$b>0$。曲线从 $(x_0,g_z(x_0))$ 起，以 $x$ 增大的方向作单位速度全局参数 $\gamma_z(s)$。定义
+\[
+s_z(x)=\int_{x_0}^x\sqrt{1+g'_z(t)^2}\,dt .
+\]
+则 $\|s_z-s_{z'}\|_{\infty,J}\le C\delta^\beta$。两函数导数至少为一，值域包含 $[-b,b]$，逆函数在此区间的差至多为同一上界。代回图像便得
+\[
+\sup_{|s|\le b}|\gamma_z(s)-\gamma_{z'}(s)|\le C\delta^\beta. \tag{16}
+\]
+
+\subsection{从开弧控制整条闭曲线}
+
+每条正则解析 Jordan 曲线的上述弧长参数都是实解析的，最小正周期 $L_z$ 等于曲线长度。按共同的整数 $M\ge1$ 细分记录，使所有分量都满足
+\[
+L_z\le M,\qquad \|\gamma_z''\|_{\infty,\mathbb R}\le M,
+\qquad
+\gamma_z\text{ 在 }|\operatorname{Im}s|<1/M
+\text{ 全纯且各坐标模}\le M.
+\]
+这由周期性、局部全纯延拓和紧性保证。再记下每个分量长度所在的宽 $1/(2M)$ 的区间，端点取 $1/(2M)$ 的整数倍。这样仍只有可数份细记录。以下两方向取自同一细记录。
+
+先把式 (16) 从实区间传播到复圆盘。固定 $0<r<\min(b,1/M)$。设 $f$ 为两参数化之差的任一坐标，$B=2M$，$\epsilon=\min(B,C\delta^\beta)$。若 $\epsilon=0$ 则由恒等定理可直接得结论。否则上半盘 $|s|<r,\ \operatorname{Im}s>0$ 内取调和函数
+\[
+P(x,y)=1-(x^2-y^2)/r^2-2y/r,\qquad s=x+iy.
+\]
+直径上 $P\le1$，半圆弧上 $P=2(y/r)^2-2y/r\le0$。由次调和最大值原理，
+\[
+\log(|f|/B)+P\log(B/\epsilon)\le0.
+\]
+下半盘用 $P(x,-y)$。在 $|s|\le r/4$ 上，相应的 $P$ 至少为 $7/16$，因而 $|f(s)|\le B^{1-7/16}\epsilon^{7/16}$。沿实段 $[0,M]$ 取间距不超过 $r/4$ 的有限个圆心，在每个圆心用半径 $r/4,r/2,r$ 的 Hadamard 三圆定理。下一小圆盘含于前一中圆盘，每步小量指数减半。故某个只依细记录的 $0<\alpha<1$ 满足
+\[
+\max_j\sup_{0\le s\le M}
+|\gamma_{j,z}(s)-\gamma_{j,z'}(s)|\le C\delta^\alpha=:\epsilon_1. \tag{17}
+\]
+这里可取各分量指数的最小值并调整常数。传播的自变量为真实弧长，此时两个周期还可能不同。
+
+对每个分量，记 $L=L_z$、$L'=L_{z'}$。因 $|L-L'|\le1/(2M)$，单位速度及二阶导数界给
+\[
+\tfrac12|L-L'|\le|\gamma_{z'}(L)-\gamma_{z'}(L')|
+\le|\gamma_{z'}(L)-\gamma_z(L)|+|\gamma_z(0)-\gamma_{z'}(0)|
+\le2\epsilon_1 .
+\]
+因此两个归一化闭环 $\gamma_z(Lt)$ 和 $\gamma_{z'}(L't)$ 在 $0\le t\le1$ 上相距至多 $5\epsilon_1$，记这个上界为 $\eta$。
+
+\subsection{内部距离与紧图像分解}
+
+离第一组曲线距离大于 $\eta$ 的点，在每个归一化闭环与对应闭环间的逐点线性同伦下都避开曲线。该点关于对应两环的绕数相同，因而它的内外归属不变。所以 $D_z\triangle D_{z'}$ 包含于第一组曲线的闭 $\eta$ 邻域。有限条长度至多 $M$ 的曲线在 $0<\eta\le1$ 时可用 $O(1/\eta)$ 个半径 $\eta$ 的圆盘覆盖，故其 $\eta$ 邻域面积至多 $C\eta$。两组曲线间的 Hausdorff 距离至多 $\eta$，故两内部闭包间的 Hausdorff 距离至多 $2\eta$。当 $\eta>1$ 时用统一的位置、长度上界放大常数。于是
+\[
+|z-z'|+d(D_z,D_{z'})\le C_R |z-z'|^{\alpha_R}. \tag{18}
+\]
+本式下标指细记录。各记录之间不要求有统一的正指数。
+
+沿用第 5 节分层的记号 $q,M$，与此处的细记录常数无关。记满足该节三项界的碰撞对集合为 $\mathcal I_{q,M}$。该处的取列论证给出方向的收敛和参数化的一致收敛。把上一段的绕数与邻域面积估计用于极限曲线及趋于它的参数化，可得对称差面积也趋于零。故每个 $\mathcal I_{q,M}$ 在碰撞对距离下紧，且 $\mathcal I=\bigcup_{q,M}\mathcal I_{q,M}$。
+
+取每个细记录下的碰撞对与每个 $\mathcal I_{q,M}$ 的交，再在该紧集内取闭包，得到紧集 $T$。所有这些 $T$ 的并恰为 $\mathcal I$。式 (18) 对极限对仍成立，因而 $T$ 是紧方向集 $K_T$ 上的 Hölder 图像，且 $K_T\subset\overline{E_R}$，此处 $R$ 为原来未细分的记录。已知 $\mathcal H^h(\overline{E_R})<\infty$。对式 (18) 中的常数，
+\[
+\frac{h(C_R t^{\alpha_R})}{h(t)}
+=\frac{\log(1/t)}{\alpha_R\log(1/t)-\log C_R}
+\longrightarrow\frac1{\alpha_R}.
+\]
+把 $K_T$ 的细覆盖送入图像，便有 $\mathcal H^h(T)\le\alpha_R^{-1}\mathcal H^h(K_T)<\infty$。投影到障碍空间为 $1$-Lipschitz，投影像亦紧且测度有限。每个图像在给定方向上至多有一个竞争者，故该方向的竞争者总数至多可数。定理得证。
+
+此结论描述固定目标所有精确碰撞对的大小。式 (18) 仅比较同一细记录内的真实碰撞样本，没有给出任意带噪观测的反演稳定性。
+
+\appendix
+\section{齐次 Dirichlet 数据跨解析弧的延拓}\label{extend}
+
+设 $U$ 在解析壁一侧局部属于 $H^1$，解 $(\Delta+k^2)U=0$ 且壁上迹为零。这正是第 2 节的总场所满足的条件。为明确边界正则性所需的假设，以下给出本问题的局部论证。
+
+把平面认作 $\mathbb C$。局部实解析正则参数 $\gamma$ 延拓为复圆盘内的全纯函数，导数在中心非零。缩盘并按需反转参数后，$\gamma$ 为共形坐标，把实轴送到壁、上半盘送至外域。写 $v(x,y)=U(\gamma(x+iy))$，则在上半圆盘中
+\[
+\Delta v+qv=0,\quad q(x,y)=k^2|\gamma'(x+iy)|^2,\quad v(x,0)=0.
+\]
+这里 $q$ 在整个圆盘实解析。将 $v$ 跨直径奇延拓为 $V$，将 $q$ 偶延拓为 $Q(x,y)=q(x,|y|)$。零迹给出 $V\in H^1$。对全盘紧支测试函数，取其与镜像之差在上半盘测试原方程即可得 $\Delta V+QV=0$。该差在直径为零，因而属于允许的 $H^1_0$ 测试类。下面只用 $Q$ 沿 $x$ 的解析估计，完全不要求其跨直径解析。在稍小的圆盘 $B_R$ 上有
+\[
+\|\partial_x^a Q\|_\infty\le Q_0 A^a a! \qquad(a\ge0).
+\]
+
+令 $w_j=\partial_x^jV$。局部 $H^2$ 估计逐阶给出 $w_j\in H^2_{\mathrm{loc}}$，且
+\[
+\Delta w_j=f_j=-\sum_{a=0}^j\binom ja(\partial_x^a Q)w_{j-a}.
+\]
+确切地说，若 $w_j\in H^1_{\mathrm{loc}}$，则右侧在 $L^2_{\mathrm{loc}}$，故 $w_j\in H^2_{\mathrm{loc}}$，再得 $w_{j+1}\in H^1_{\mathrm{loc}}$。这个内部估计可由截断函数乘 $w_j$ 后用 Fourier 变换获得。对 $\Delta w=f$，以 $\chi^2\overline w$ 测试并取实部，令 $\chi$ 在 $B_{r}$ 为一，支集在 $B_{r+d}$，梯度以 $C/d$ 控制。用 Cauchy 不等式吸收交叉项，得到
+\[
+\|\nabla w\|_{L^2(B_r)}
+\le C\big(d^{-1}\|w\|_{L^2(B_{r+d})}+d\|f\|_{L^2(B_{r+d})}\big).
+\tag{A}
+\]
+
+固定 $m\ge0$，取 $d=R/(2(m+2))$，$\rho_j=R-jd$，记 $M=\|V\|_{L^2(B_R)}$。取常数 $B_0$ 充分大，与 $m$ 无关。对 $0\le j\le m$ 归纳有
+\[
+\|w_j\|_{L^2(B_{\rho_j})}\le M(B_0/d)^j,\qquad
+\|f_j\|_{L^2(B_{\rho_j})}\le 2Q_0 M(B_0/d)^j .
+\]
+事实上，已有到 $j$ 的第一项估计时，用 $\rho_{j-a}\ge\rho_j$ 和 $\binom ja a!\le j^a$，第二项只需估计几何和 $\sum_{a=0}^j(jAd/B_0)^a\le2$，可取 $B_0\ge AR$。用式 (A) 从 $\rho_j$ 到 $\rho_{j+1}$，再令 $B_0\ge C(1+2Q_0R^2)$ 即得下一阶第一项估计。因 $\rho_m>R/2$，对半径 $R/2$ 与 $R/3$ 两个固定圆盘用内部 $H^2$ 估计，存在与 $m$ 无关的 $C_1,C_2$ 使
+\[
+\|w_m\|_{H^2(B_{R/3})}\le C_1 M(B_0/d)^m
+\le C_1 M C_2^m m!.
+\]
+最后一步用 $m!\ge(m/e)^m$，$m=0$ 单独理解。
+
+令 $g(x)$ 为 $\partial_y V$ 在直径上的迹。取 $J=(-R/4,R/4)$，迹估计及切向微分与取迹交换给
+\[
+\|g^{(m)}\|_{L^2(J)}\le C_3 M C_2^m m!.
+\]
+交换可在稍小的矩形上用光滑卷积逼近，利用每个 $\partial_x^j V\in H^2_{\mathrm{loc}}$ 后取极限。对相邻两阶用一维 $H^1\hookrightarrow C$，把因子 $m+1$ 吸收入指数，得 $\|g^{(m)}\|_\infty\le C_4 M C_5^m m!$，故 $g$ 实解析。
+
+对原来的解析系数 $q$，在直径上取数据 $(0,g)$，由 Cauchy--Kowalevski 定理局部得到实解析解 $\widetilde v$。直径非特征，因为 $\partial_y^2$ 的系数为一。上半盘内 $v-\widetilde v$ 的函数值迹和法导数迹都为零，向下作零延拓便在小圆盘内分布地满足 $\Delta w+qw=0$。经 $\gamma^{-1}$ 回到原坐标得到常系数 Helmholtz 弱解。调和提升、Weyl 引理与实解析唯一延拓说明该差恒零。于是 $\widetilde v$ 给出所需延拓。奇延拓只用于估计切向导数，最后的解析延拓由原方程和解析 Cauchy 数据确定。
+
+\section{对数规范下的节点估计为何要区分有限测度与无穷测度}
+例外集的证明使用了无穷测度导出的节点估计。以下例子说明，把无穷测度直接改成正测度，原来的小量估计会失效。在 $[0,r_0]$ 内取 $r_l=e^{-a2^l}$，$a>\log4$。从第零层起，每个长度 $r_l$ 的区间恰保留左右两端长度 $r_{l+1}$ 的子区间。把极限集经 $\theta\mapsto e^{i\theta}$ 映至圆上，记为 $K$。
+
+当 $l\ge1$ 时，第 $l$ 层的 $2^l$ 个区间给出 $2^l h(r_l)=1/a$，故 $\mathcal H^h(K)\le1/a$。在每层区间赋均匀二叉概率质量 $2^{-l}$。弦直径 $t$ 的集合在此小弧上的角直径至多 $\tau=\pi t/2$。取 $r_l\le\tau<r_{l-1}$。该集合至多交两个第 $l-1$ 层区间，故其质量至多 $4\cdot 2^{-l}\le4a h(\tau)\le8a h(t)$，最后一步对充分小的 $t$ 成立。逐个覆盖求和得 $\mathcal H^h(K)>0$。
+
+任取 $M$ 个互异节点。记第 $l$ 层某一区间内的节点数为 $n_I$。同一区间内的有序异点对共有
+\[
+\sum_I n_I(n_I-1)\ge M^2 2^{-l}-M
+\]
+个。每对节点若在第 $l$ 层仍同属一个区间，则距离不超过 $e^{-a2^l}$。按层增量 $a(2^l-2^{l-1})$ 累加，设 $L=\lfloor\log_2 M\rfloor-1$，有
+\[
+\sum_{i\ne j}\log\frac1{|z_i-z_j|}
+\ge\sum_{l=1}^{L} a2^{l-1}(M^22^{-l}-M)
+\ge \frac{aM^2 L}{4}.
+\]
+第一步对每对节点只把其共同层的增量相加，这些增量之和不超过它们的对数距离。于是至少一个节点的分母不超过 $e^{-aML/4}$。在 $z=-1$ 所有分子距离均大于一，$|z_j/z|=1$，故当 $M=2n+1$ 时，插值基函数的总范数至少为 $e^{c n\log n}$，某个 $c>0$。因此只凭 $\mathcal H^h(K)>0$ 无法推出式 (5) 的 $o(M\log M)$。此例没有构造任何散射障碍。
+
+\section{可数候选库与机器核验的范围}
+
+\begin{theorem}[可数候选库的逐对零测推论]\label{formal-main}
+令 $\Omega$ 为方向空间，$\mu$ 为其无原子测度，$Y$ 为数据空间，
+$f:\mathcal C\times\Omega\to Y$，其中 $\mathcal C$ 是可数候选库。若对任意
+$D_1,D_2\in\mathcal C$ 且 $D_1\ne D_2$，碰撞集
+\[
+\{\theta\in\Omega:f(D_1,\theta)=f(D_2,\theta)\}
+\]
+的 $\mu$ 测度为零，则对每个 $D_*\in\mathcal C$，有
+\[
+\mu\bigl(\{\theta:\exists D\in\mathcal C,\ D\ne D_*,\ f(D,\theta)=f(D_*,\theta)\}\bigr)=0.
+\]
+等价地，$\mu$ 几乎处处由一次数据在 $\mathcal C$ 中唯一确定 $D_*$。
+\end{theorem}
+
+\begin{proof}
+失败集是可数个逐对碰撞集的并。可数并的零测性给出结论。\texttt{FPW/Library.lean} 在任意方向、候选与数据类型下证明了这一点，还给出在同一可数库中同时对全部目标成立的几乎处处单射性。这里并不需要无原子假设。
 \end{proof}
 
-整条论证中的固定对象是产生远区数据的 $D_*$。若同时旋转一对产生碰撞的障碍及其入射方向，旋转协变性仍给出碰撞；此时真实目标随方向改变，不能把这些样本放进同一个固定远区解族。另一方面，固定几何的入射角导数即使非零，也没有排除形状导数抵消它的可能性。本文通过共同解析族排除的是正维集合所迫使的零弧运动。
-
-零维不自动蕴含可数性，也不足以处理所有无原子分布。本文没有给出带噪声的稳定性界。解析边界用于跨壁延拓和由一段开弧确定整条分量；复远场、全观测角和二维单位方向的单复参数表示也在证明中实质使用。共同复参数族、无穷分支求和与 Hausdorff 投影步骤仍是研究假设，不能把本节当作 Lean 已闭合的无条件证明。
+若允许不可数库，取一个候选的响应恒为零，其余候选由 $c\in\R$ 索引，响应为 $x-c$。每对至多有一个碰撞点，零响应候选在每个 $x$ 都有竞争者。这一逻辑反例也在同一文件中核验。原有 \texttt{FPW/Probability.lean} 使用实方向参数、自然数候选和实响应。这里用到的可数并与论文第 3 节不同。定理 \ref{main} 允许不可数个竞争障碍，记录固定的仅是局部矩形、连通区域和若干界。每份记录仍可能容纳无穷多个方向和竞争者。论文的物理结论由正文的解析证明给出。仓库中的 Lean 代码另行验证逻辑及测度论结论，未给出定理 \ref{main} 的完整机器证明。
 
 \begin{thebibliography}{9}\small
 \bibitem{survey}
@@ -437,25 +810,18 @@ H. Liu.
 \href{https://doi.org/10.3934/cac.2024014}{Solving Schiffer's problem in inverse scattering theory almost surely}.
 \emph{Communications on Analysis and Computation} 2 (2024), 294--299.
 \href{https://arxiv.org/abs/2408.10132}{arXiv:2408.10132}.
-\bibitem{ck}
-D. Colton and R. Kress.
-\href{https://doi.org/10.1007/978-3-030-30351-8}{\emph{Inverse Acoustic and Electromagnetic Scattering Theory}}.
-4th ed., Springer, 2019.
-\bibitem{morrey}
-C. B. Morrey, Jr.
-\href{https://www.math.sci.hokudai.ac.jp/~jimbo/morrey.pdf\#page=88}{\emph{Multiple Integrals in the Calculus of Variations}}.
-Springer, 1966, \S 5.7.
-\bibitem{mn}
-C. B. Morrey, Jr. and L. Nirenberg.
-\href{https://doi.org/10.1002/cpa.3160100204}{On the analyticity of the solutions of linear elliptic systems of partial differential equations}.
-\emph{Comm. Pure Appl. Math.} 10 (1957), 271--290.
-\bibitem{dem}
-J.-P. Demailly.
-\href{https://people.math.harvard.edu/~demarco/Math274/Demailly_ComplexAnalyticDiffGeom.pdf}{\emph{Complex Analytic and Differential Geometry}}.
-Chapter II, local properties of complex analytic sets.
+\bibitem{cgls}
+S. N. Chandler-Wilde, I. G. Graham, S. Langdon and E. A. Spence.
+\href{https://doi.org/10.1017/S0962492912000037}{Numerical-asymptotic boundary integral methods in high-frequency acoustic scattering}.
+\emph{Acta Numerica} 21 (2012), 89--305.
+\href{https://purehost.bath.ac.uk/ws/portalfiles/portal/9253575/acta_numerica_final.pdf}{\S 2, Lemmas 2.5 and 2.7, Corollary 2.9, Theorems 2.14, 2.15 and 2.17}.
 \bibitem{dlmf}
 NIST Digital Library of Mathematical Functions.
-\href{https://dlmf.nist.gov/10.17}{\S 10.17, Asymptotic Expansions for Large Argument},
-equations (10.17.5)--(10.17.6).
+\href{https://dlmf.nist.gov/10.2.E1}{Equation 10.2.1},
+\href{https://dlmf.nist.gov/10.2.E2}{equation 10.2.2},
+\href{https://dlmf.nist.gov/10.4.E3}{equation 10.4.3},
+\href{https://dlmf.nist.gov/10.6.E3}{equation 10.6.3},
+\href{https://dlmf.nist.gov/10.8.E2}{equation 10.8.2} and
+\href{https://dlmf.nist.gov/10.17.E5}{equation 10.17.5}.
 \end{thebibliography}
 \end{document}

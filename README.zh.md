@@ -1,25 +1,23 @@
-# 固定目标的几乎必然可辨识性
+# 单平面波辨识固定声软障碍
 
-本仓库收录单平面波逆声散射中固定目标可辨识性的研究稿。
+[中文论文，18 页](paper/fixed-target.zh.pdf) · [LaTeX 源稿](paper/fixed-target.zh.tex) · [English](README.md)
 
-## 文件
+先固定任意正波数和一个二维声软目标，再选单个平面波的入射方向。障碍由有限个正则实解析 Jordan 域组成，各分量闭包互不相交，外域连通。允许竞争者看到方向后再选，分量数没有统一上界。测量比较同一坐标系下的全角复远场，按 $L^2(S^1)$ 判等。
 
-- [中文论文 PDF](paper/fixed-target.zh.pdf)
-- [中文 LaTeX 源稿](paper/fixed-target.zh.tex)
-- [内部复核记录](paper/review.zh.md)
-- [形式化状态](FORMALIZATION_STATUS.md)
-- [主定理审计与可证明修订](MAIN_THEOREM_AUDIT.md)
-- [Lean 验证脚本](verify.ps1)
-- [单线程 clean replay](replay-clean.ps1)
+## 研究稿结论
 
-文章研究二维固定声软障碍物。竞争障碍可以随入射方向选择。撤回早期自审对不可数物理类零维结论的背书，该结论仍待证明。可数候选库的结果保留逐对碰撞集的相应假设。
+把存在不同竞争者产生相同数据的方向记为 $B$。正文第 2 至 6 节给出解析证明，$B$ 是可数个紧集的并，每个紧集对于零附近的规范 $h(t)=1/\log(1/t)$ 有有限 Hausdorff 测度。因此 $B$ 的 Hausdorff 维数为零。若入射方向分布对弧长绝对连续，或具有有限对数能量，则以概率一辨识这个固定目标。
 
-## 验证边界
+- 竞争者若越出目标闭包，只能贡献至多可数个方向。所有面积不小于目标的不同竞争者均属此类。
+- 圆盘目标没有例外方向。一次碰撞将由旋转协变性推出整圆碰撞，与零维矛盾。
+- 所有碰撞对可写成可数个紧 Hölder 图像的并。图像及其在竞争障碍空间的投影逐块具有有限的上述规范测度。障碍间距离取闭包的 Hausdorff 距离加对称差面积。因此，给定目标和任意一个方向，对应的竞争障碍至多可数。
 
-仓库现在包含 Lean 4 的抽象逻辑与测度接口。它形式化了无原子方向测度下有限碰撞集的零测度、可数候选库中的逐对几乎必然分离到固定目标唯一性，以及有限噪声歧义概率受近碰撞概率控制。`FPW/Hausdorff.lean` 进一步证明可数候选库且逐对碰撞集合有限时，固定目标失败集可数并具有 Hausdorff 维数零，受限唯一性的坏集也归入该失败集。它还定义方向测度对指定正维 Hausdorff 测度的绝对连续接口，并由此推出几乎处处受限唯一性。`FPW/Counterexample.lean` 还给出一个所有障碍远场相同的模型，证明无原子方向测度单独不足以推出固定目标唯一性。使用 Lean 4.31.0 环境运行 `./verify.ps1` 可以重放构建、五个源文件的直接检查和源码扫描。
+全文没有证明一般目标的例外方向全体可数，也没有给出对全部目标通用的好方向或带噪反演的稳定性保证。研究稿经内部交叉复核，未获外部同行评审。
 
-Lean 接口没有形式化 Helmholtz 偏微分方程、解析延拓、碰撞集合有限性的 PDE 来源、不可数候选类的 Hausdorff 维数论证或散射假设的存在性。`FPW/Counterexample.lean` 给出一个经过内核检查的非物理常值响应模型，说明无原子测度本身不能替代这条解析桥接。仓库也没有外部同行评审。较早的精确非唯一性形式化项目 [fpw-two-walls](https://github.com/holdonyb/fpw-two-walls) 和 [fpw-rotating-walls](https://github.com/holdonyb/fpw-rotating-walls) 不自动覆盖本定理。
+## 机器核验
 
-`replay-clean.ps1` 会在全新的 `.lake/replay-clean` 目录中逐个编译五个模块，并把每个 Lean 进程限制为一个线程，适合修复过中断的共享 Mathlib 缓存后复核。
+[FPW/Library.lean](FPW/Library.lean) 在任意候选、方向和数据类型下给出可数候选库的零测推论，并证明一个不可数逻辑反例，逐对碰撞都有限而每个方向都有竞争者。正文对不可数物理类另用散射方程的性质。**不可数物理类的零维定理目前有解析证明，尚未实现完整 Lean 形式化。**
 
-文章没有解决一般单连通障碍物的 Schiffer 问题。
+使用 Lean 4.31.0 和已锁定的 mathlib 依赖及其编译缓存，在 PowerShell 中运行 [verify.ps1](verify.ps1)。它构建并直接检查 6 个源文件，再调用 [replay-clean.ps1](replay-clean.ps1) 在新的空输出目录中单线程重编译。
+
+[主定理审计](MAIN_THEOREM_AUDIT.md) · [内部复核](paper/review.zh.md) · [形式化范围](FORMALIZATION_STATUS.md) · [验证日志](VERIFICATION_LOG.md)

@@ -1,6 +1,7 @@
 import FPW.Probability
 import FPW.Hausdorff
 import FPW.Counterexample
+import FPW.Library
 
 namespace FPW
 open Set MeasureTheory
@@ -112,3 +113,11 @@ example (D : Obstacle) :
 #print axioms constant_not_allClassInjective
 
 end FPW
+
+#print axioms FPW.Library.libraryNull
+#print axioms FPW.Library.libraryAE
+#print axioms FPW.Library.libraryInjOn
+#print axioms FPW.Library.finitePairs
+#print axioms FPW.Library.failureEverywhere
+#print axioms FPW.Library.pairwiseNull
+#print axioms FPW.Library.fixedFailurePositive

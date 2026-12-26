@@ -1,6 +1,9 @@
 $ErrorActionPreference = "Stop"
 $project = Split-Path -Parent $MyInvocation.MyCommand.Path
-$replay = Join-Path $project '.lake/replay-clean'
+$replay = Join-Path $project ('.lake/replay-clean-' + [guid]::NewGuid().ToString('N'))
+$previousPath = $env:LEAN_PATH
+$previousThreads = $env:LEAN_NUM_THREADS
+$previousOmp = $env:OMP_NUM_THREADS
 $cacheCandidates = @()
 if ($env:FPW_MATHLIB_CACHE) {
   $cacheCandidates += $env:FPW_MATHLIB_CACHE
@@ -35,10 +38,8 @@ if (-not $cache) {
 
 Push-Location $project
 try {
-  if (Test-Path $replay) {
-    Remove-Item -LiteralPath $replay -Recurse -Force
-  }
-  New-Item -ItemType Directory -Path (Join-Path $replay 'FPW') -Force | Out-Null
+  if (Test-Path -LiteralPath $replay) { throw "Replay destination already exists" }
+  New-Item -ItemType Directory -Path (Join-Path $replay 'FPW') | Out-Null
 
   # Compile one module at a time into a fresh output directory. Set an explicit
   # search path so imports resolve from this replay output and package objects,
@@ -66,6 +67,7 @@ try {
       @{ source = 'FPW/Probability.lean'; output = 'FPW/Probability.olean' },
       @{ source = 'FPW/Counterexample.lean'; output = 'FPW/Counterexample.olean' },
       @{ source = 'FPW/Hausdorff.lean'; output = 'FPW/Hausdorff.olean' },
+      @{ source = 'FPW/Library.lean'; output = 'FPW/Library.olean' },
       @{ source = 'FPW/Tests.lean'; output = 'FPW/Tests.olean' }
     )) {
     $output = Join-Path $replay $entry.output
@@ -80,11 +82,14 @@ try {
     Write-Output "replayed $($entry.source) -> $output"
   }
 
-  $hits = rg -n --glob '*.lean' '^\s*(sorry|axiom)\b' FPW
+  $hits = rg -n --glob '*.lean' '\b(sorry|sorryAx|axiom|admit|native_decide)\b' FPW
   if ($LASTEXITCODE -eq 0) { throw "Forbidden token found`n$hits" }
   if ($LASTEXITCODE -gt 1) { throw 'source scan failed' }
   Write-Output "PASS: sequential clean replay and source token scan ($cache)"
 }
 finally {
+  $env:LEAN_PATH = $previousPath
+  $env:LEAN_NUM_THREADS = $previousThreads
+  $env:OMP_NUM_THREADS = $previousOmp
   Pop-Location
 }
